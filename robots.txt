@@ -1,0 +1,6 @@
+# Zion Church public site
+User-agent: *
+Allow: /
+
+# When the church has its own web address, add this line (replace the address):
+# Sitemap: https://YOUR-ADDRESS/sitemap.xml

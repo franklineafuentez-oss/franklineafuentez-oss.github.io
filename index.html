@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-mkdkN9G81RpMV9bMs30dsaaOmBtaWhXZc7eZwOLCi0k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; media-src https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-src https://www.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Zion Church — The Mountain of Deliverance Church</title>
+<meta name="description" content="Zion Church (Emoru Church Kitale), the mountain of deliverance church, led by Bishop Dickson Omukosi in Emoru village, Mailisaba, Kitale. Service times, events, prayer, testimonies and giving.">
+<meta name="theme-color" content="#0a121c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zion Church">
+<meta property="og:title" content="Zion Church — The Mountain of Deliverance Church">
+<meta property="og:description" content="Join us in Emoru village, Mailisaba, Kitale for daily prayer, Sunday worship and thanksgiving. Led by Bishop Dickson Omukosi.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Church","name":"Zion Church (Emoru Church Kitale)","description":"The mountain of deliverance church, led by Bishop Dickson Omukosi.","address":{"@type":"PostalAddress","streetAddress":"Mailisaba, Emoru village","addressLocality":"Kitale","addressCountry":"KE"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0a121c; --panel:#0f1b29; --panel2:#142436; --dusk:#1c3149; --peak:#3e5972;
+    --dawn:#e8a94c; --ember:#d96b3f; --parchment:#f5efe3; --stone:#9aa8b4;
+    --line:rgba(245,239,227,0.14); --ok:#6fce8f; --bad:#ff8a7a;
+    --rail:72px; --top:56px; --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--night);color:var(--parchment);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5;}
+  a{color:inherit;text-decoration:none;}
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+  button{cursor:pointer;border:none;background:none;}
+  :focus-visible{outline:2px solid var(--dawn);outline-offset:2px;border-radius:6px;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+
+  /* ===== TOP BAR ===== */
+  .topbar{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:80;display:flex;align-items:center;gap:10px;padding:0 12px;background:rgba(10,18,28,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);height:calc(var(--top) + env(safe-area-inset-top));}
+  .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--parchment);transition:background .15s;}
+  .icon-btn:hover{background:rgba(245,239,227,.1);}
+  .logo{display:flex;align-items:center;gap:8px;font-family:'Fraunces',serif;font-weight:500;font-size:19px;letter-spacing:.03em;}
+  .logo svg{width:22px;height:22px;}
+  .search{position:relative;flex:1;max-width:520px;margin:0 auto;}
+  .search input{width:100%;height:40px;border-radius:20px;border:1px solid var(--line);background:var(--panel);padding:0 16px 0 42px;}
+  .search input::placeholder{color:var(--stone);}
+  .search .i{position:absolute;left:13px;top:10px;width:20px;height:20px;color:var(--stone);pointer-events:none;}
+  .results{position:absolute;top:46px;left:0;right:0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);display:none;max-height:60vh;overflow-y:auto;}
+  .results.on{display:block;}
+  .results button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 16px;min-height:48px;}
+  .results button:hover,.results button:focus-visible{background:rgba(232,169,76,.12);}
+  .results small{color:var(--stone);display:block;font-size:12px;}
+  .results .none{padding:14px 16px;color:var(--stone);font-size:14px;}
+  .live-pill{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:18px;background:rgba(217,107,63,.16);border:1px solid rgba(217,107,63,.5);font-size:13px;font-weight:500;white-space:nowrap;}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--ember);animation:pulse 1.6s infinite;}
+  @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(217,107,63,.25)}}
+  @media (max-width:560px){.logo span{display:none}.live-pill span{display:none}.live-pill{padding:0 11px}}
+
+  /* ===== SIDE RAIL ===== */
+  .rail{position:fixed;top:calc(var(--top) + env(safe-area-inset-top));bottom:0;left:0;width:var(--rail);z-index:70;background:var(--night);padding:8px 4px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;transition:width .2s ease;border-right:1px solid var(--line);}
+  .rail::-webkit-scrollbar{display:none}
+  .rail a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;border-radius:12px;font-size:10.5px;color:var(--parchment);text-align:center;padding:8px 2px;transition:background .15s;}
+  .rail a:hover{background:rgba(245,239,227,.08);}
+  .rail a[aria-current="page"]{background:rgba(232,169,76,.16);color:var(--dawn);}
+  .rail a span{line-height:1.15}
+  .rail hr{border:none;border-top:1px solid var(--line);margin:8px 10px;display:none}
+  body.rail-open .rail{width:232px;padding:8px 10px;}
+  body.rail-open .rail a{flex-direction:row;justify-content:flex-start;gap:18px;min-height:46px;font-size:14px;padding:0 14px;}
+  body.rail-open .rail hr{display:block}
+  .scrim{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.5);display:none;}
+  @media (max-width:1099px){ body.rail-open .scrim{display:block} }
+  @media (max-width:560px){ :root{--rail:58px} .rail a{font-size:9.5px} }
+
+  /* ===== MAIN ===== */
+  main{margin-left:var(--rail);padding-top:calc(var(--top) + env(safe-area-inset-top));min-height:100vh;transition:margin-left .2s ease;}
+  @media (min-width:1100px){ body.rail-open main{margin-left:232px} }
+
+  /* footprints (chips) */
+  .steps{position:sticky;top:calc(var(--top) + env(safe-area-inset-top));z-index:40;background:rgba(10,18,28,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .steps-row{display:flex;gap:10px;overflow-x:auto;padding:10px clamp(12px,3vw,32px);scrollbar-width:none;scroll-snap-type:x proximity;}
+  .steps-row::-webkit-scrollbar{display:none}
+  .chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);font-size:14px;font-weight:500;white-space:nowrap;scroll-snap-align:start;transition:background .15s,border-color .15s,color .15s;}
+  .chip .i{width:18px;height:18px}
+  .chip:hover{border-color:rgba(232,169,76,.5);}
+  .chip[aria-current="page"]{background:var(--parchment);color:#1a1208;border-color:var(--parchment);}
+
+  .wrap{padding:0 clamp(14px,3vw,32px);max-width:1280px;margin:0 auto;}
+  .block{padding:34px 0 6px;}
+  .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;}
+  .block-head h2{font-size:clamp(22px,3vw,28px);}
+  .link{color:var(--dawn);font-size:14px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;}
+  .link:hover{text-decoration:underline}
+  .page-head{padding:30px 0 6px;}
+  .page-head h1{font-size:clamp(30px,5vw,46px);line-height:1.08;}
+  .page-head p{color:var(--stone);margin-top:10px;max-width:620px;}
+
+  /* hero */
+  .hero{position:relative;min-height:min(74vh,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 20px 150px;overflow:hidden;background:radial-gradient(120% 60% at 50% 100%,rgba(232,169,76,.26),rgba(217,107,63,.08) 34%,transparent 62%),linear-gradient(180deg,var(--night),#101e2c 55%,#16283a);}
+  .hero-inner{position:relative;z-index:3;max-width:860px}
+  .headline{font-size:clamp(46px,10vw,104px);line-height:.95;letter-spacing:-.01em;background:linear-gradient(180deg,#fbf6ec,var(--parchment) 55%,#d8c9ac);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .subtitle{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(19px,3vw,28px);color:var(--dawn);margin-top:18px;}
+  .hero-copy{margin:14px auto 0;color:var(--stone);max-width:460px;font-size:15px;}
+  .hero-ctas{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:23px;font-weight:600;font-size:14.5px;transition:transform .15s,box-shadow .15s,background .15s;}
+  .btn-primary{background:linear-gradient(120deg,var(--dawn),var(--ember));color:#1a0f06;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(232,169,76,.6);}
+  .btn-ghost{border:1px solid var(--line);background:rgba(245,239,227,.06);}
+  .btn-ghost:hover{border-color:var(--dawn);color:var(--dawn);}
+  .hero-inner .btn-ghost{background:rgba(10,18,28,.82)}   /* keeps the hero artwork from showing through the buttons */
+  .btn[disabled]{opacity:.6;cursor:default;transform:none}
+  .sun{position:absolute;bottom:12%;left:50%;width:min(34vw,380px);height:min(34vw,380px);transform:translateX(-50%);background:radial-gradient(circle,rgba(232,169,76,.85),rgba(232,169,76,.22) 45%,transparent 72%);border-radius:50%;filter:blur(2px);}
+  .scene{position:absolute;bottom:0;left:0;width:100%;line-height:0;z-index:2}
+  .scene svg{width:100%;height:auto;display:block}
+
+  /* cards & grids */
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .18s,border-color .18s,background .18s;width:100%;}
+  button.card:hover,a.card:hover{transform:translateY(-3px);border-color:rgba(232,169,76,.5);background:var(--panel2);}
+  .card h3{font-size:19px;}
+  .card p{color:#c2ccd5;font-size:14px;flex:1;}
+  .meta{font-size:12.5px;color:var(--dawn);font-weight:500;}
+  .tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px;background:rgba(232,169,76,.15);color:var(--dawn);}
+  .card-cta{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:21px;border:1px solid rgba(245,239,227,.28);font-size:13.5px;font-weight:600;padding:0 16px;transition:background .15s,color .15s;}
+  .card:hover .card-cta{background:var(--dawn);border-color:var(--dawn);color:#1a0f06;}
+  .hrow{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity;scrollbar-width:thin;}
+  .hrow .card{flex:0 0 min(300px,78vw);scroll-snap-align:start}
+
+  /* videos */
+  .vgrid{display:grid;gap:22px 18px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));}
+  .vcard{text-align:left;display:block;width:100%;}
+  .thumb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;display:grid;place-items:center;transition:border-radius .2s;}
+  .vcard:hover .thumb{border-radius:4px}
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,18,28,.6));}
+  .play{position:relative;z-index:2;width:52px;height:52px;border-radius:50%;background:rgba(10,18,28,.45);border:1px solid rgba(245,239,227,.5);display:grid;place-items:center;transition:transform .15s,background .15s;}
+  .vcard:hover .play{transform:scale(1.1);background:var(--dawn);color:#1a0f06;border-color:var(--dawn)}
+  .play svg{width:18px;height:18px;fill:currentColor;margin-left:2px}
+  .dur{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(10,18,28,.78);padding:2px 7px;border-radius:5px;font-size:12px;font-weight:500;}
+  .vmeta{padding:10px 2px 0}
+  .vmeta h3{font-size:16px;line-height:1.3}
+  .vmeta p{font-size:13px;color:var(--stone);margin-top:3px}
+  .g1{background:linear-gradient(135deg,#2c4a63,#0c1622)}.g2{background:linear-gradient(135deg,#5a3c22,#0c1622)}.g3{background:linear-gradient(135deg,#4a3220,#1c3149)}
+  .g4{background:linear-gradient(135deg,#264a5e,#101e2c)}.g5{background:linear-gradient(135deg,#6a4426,#1c1109)}.g6{background:linear-gradient(135deg,#233f52,#0c1622)}
+  .g7{background:linear-gradient(135deg,#3b2f52,#0c1622)}.g8{background:linear-gradient(135deg,#1f5245,#0c1622)}
+
+  /* gallery */
+  .gallery{columns:3 220px;column-gap:14px;}
+  .shot{display:block;width:100%;margin-bottom:14px;break-inside:avoid;border-radius:12px;overflow:hidden;position:relative;text-align:left;}
+  .shot .ph{display:grid;place-items:center;color:rgba(245,239,227,.5)}
+  .shot .ph svg{width:44px;height:44px}
+  .shot img{width:100%;display:block}
+  .shot figcaption,.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(8,14,22,.85));font-size:13.5px;font-weight:500;}
+  .shot:hover{outline:2px solid var(--dawn)}
+
+  /* filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+  .filters button{min-height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--line);background:var(--panel);font-size:13.5px;font-weight:500}
+  .filters button[aria-pressed="true"]{background:var(--parchment);color:#1a1208;border-color:var(--parchment)}
+
+  /* list items */
+  .stack{display:flex;flex-direction:column;gap:12px;max-width:820px}
+  details.item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);}
+  details.item summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:center;min-height:56px;}
+  details.item summary::-webkit-details-marker{display:none}
+  details.item summary .t{flex:1}
+  details.item summary h3{font-size:17px}
+  details.item summary small{color:var(--stone);font-size:12.5px}
+  details.item[open]{border-color:rgba(232,169,76,.45)}
+  details.item .body{padding:0 18px 18px;color:#c9d2da;font-size:14.5px}
+  details.item .body .btn{margin-top:14px}
+  .quote{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .quote blockquote{font-family:'Fraunces',serif;font-size:17px;line-height:1.5;}
+  .quote footer{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--stone);}
+  .react{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--parchment);display:inline-flex;align-items:center;gap:6px}
+  .react[aria-pressed="true"]{background:var(--dawn);color:#1a0f06;border-color:var(--dawn)}
+  .pending{font-size:12px;color:var(--dawn);font-weight:600}
+
+  /* forms */
+  .two{display:grid;gap:26px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+  @media (max-width:900px){.two{grid-template-columns:1fr}}
+  form.panel,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);}
+  .panel h2{font-size:22px;margin-bottom:6px}
+  .panel>p.sub{color:var(--stone);font-size:14px;margin-bottom:18px}
+  .field{margin-bottom:16px}
+  .field label,.field legend{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+  .field .opt{color:var(--stone);font-weight:400}
+  .field input,.field select,.field textarea{width:100%;min-height:46px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--night);}
+  .field textarea{min-height:120px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--dawn);outline:none;box-shadow:0 0 0 3px rgba(232,169,76,.2)}
+  .field .err{color:var(--bad);font-size:13px;margin-top:5px;display:none}
+  .field.bad .err{display:block}
+  .field.bad input,.field.bad select,.field.bad textarea{border-color:var(--bad)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.row2{grid-template-columns:1fr}}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg label{margin:0;font-weight:500;cursor:pointer;position:relative}
+  .seg input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0;border:0}
+  .seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--night);font-size:14px}
+  .seg input:checked+span{background:var(--parchment);color:#1a1208;border-color:var(--parchment)}
+  .seg input:focus-visible+span{outline:2px solid var(--dawn);outline-offset:2px}
+  .success{text-align:center;padding:14px 4px}
+  .success .tick{width:64px;height:64px;border-radius:50%;background:rgba(111,206,143,.16);border:2px solid var(--ok);display:grid;place-items:center;margin:0 auto 16px;color:var(--ok)}
+  .success .tick svg{width:32px;height:32px;stroke-width:2.4}
+  .success h2{font-size:26px;margin-bottom:8px}
+  .success p{color:#c9d2da;max-width:420px;margin:0 auto 6px}
+  .success .ref{display:inline-block;margin:12px 0 18px;padding:6px 14px;border-radius:14px;background:var(--night);border:1px dashed var(--line);font-weight:600;letter-spacing:.06em}
+  .success .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .table td,.table th{padding:14px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  .table th{font-size:12.5px;color:var(--stone);font-weight:600}
+  .table .btn{min-height:38px;padding:0 14px;font-size:13px}
+  .scroll-x{overflow-x:auto}
+  .banner{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-radius:14px;padding:20px 24px;background:linear-gradient(120deg,#2a1c0f,#12212e);border:1px solid var(--line);margin-top:22px}
+  .banner h3{font-size:20px}.banner p{color:var(--stone);font-size:14px}
+  .steps-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .steps-list li{display:flex;gap:14px}
+  .steps-list b{display:block}
+  .steps-list span.d{color:#c2ccd5;font-size:14px}
+  .steps-list .n{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(232,169,76,.16);color:var(--dawn);display:grid;place-items:center}
+
+  .ministry{margin-top:10px;font-size:clamp(14px,2vw,17px);font-weight:600;letter-spacing:.02em;color:var(--parchment)}
+  .verses{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .verses span{padding:6px 16px;border-radius:18px;border:1px solid rgba(232,169,76,.55);color:var(--dawn);font-family:'Fraunces',serif;font-style:italic;font-size:15px;background:rgba(10,18,28,.35)}
+  .map-frame{width:100%;aspect-ratio:16/10;border:0;border-radius:12px;background:var(--panel2);display:block}
+  .paynum{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 20px;border-radius:12px;background:var(--night);border:1px dashed rgba(232,169,76,.6);margin-bottom:18px}
+  .paynum small{display:block;color:var(--stone);font-size:12.5px}
+  .paynum b{font-family:'Fraunces',serif;font-size:clamp(24px,5vw,32px);letter-spacing:.04em;color:var(--dawn)}
+  .paynum .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .paynum .btn{min-height:42px;padding:0 18px}
+  .loc-line{display:flex;gap:10px;align-items:flex-start;color:#c9d2da;font-size:14.5px;margin-bottom:14px}
+  .give-band{margin-top:46px;padding:54px 20px;text-align:center;background:linear-gradient(120deg,#2a1c0f,#12212e);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .give-band h3{font-size:clamp(22px,3vw,32px);margin-bottom:10px}
+  .give-band p{color:var(--stone);max-width:440px;margin:0 auto 22px;font-size:14.5px}
+  footer.site{padding:28px clamp(14px,3vw,32px) 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--stone);font-size:13px}
+  .live-banner{margin:12px clamp(14px,3vw,32px);padding:12px 16px;border-radius:12px;background:#3a1d12;border:1px solid var(--ember);color:var(--parchment);font-size:14px}
+  .live-banner[hidden]{display:none}
+  /* long staff-typed text (names, tags, pasted links) must wrap instead of widening the page */
+  #view h1,#view h2,#view h3,#view p,#view blockquote,#view .t,#view .tag,#view .meta,#view .card-cta,#view .body,#view .loc-line span,#view small,.hero-inner *{overflow-wrap:anywhere}
+  #view .btn{max-width:100%;white-space:normal;text-align:center}
+  details.item summary .t{min-width:0}
+  .evlist{display:flex;flex-direction:column;gap:14px;max-width:820px;margin-top:22px}
+  .evcard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:inherit;text-align:left}
+  a.evcard:hover{border-color:var(--dawn)}
+  .evdate{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:rgba(232,169,76,.14);color:var(--dawn);padding:10px 0;height:max-content}
+  .evdate b{font-family:'Fraunces',serif;font-size:26px;line-height:1;font-weight:600}
+  .evdate span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+  .evbody{min-width:0}.evbody h3{font-size:19px}.evbody *{overflow-wrap:anywhere}
+  .evloc{display:flex;gap:8px;align-items:flex-start;color:#c9d2da;font-size:14px;margin-top:8px}
+  .evdesc{color:#c9d2da;font-size:14.5px;margin-top:10px;white-space:pre-line}
+  .evbody .btn{margin-top:14px;padding:0 16px;font-size:14px}
+  .evnow{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 10px;border-radius:12px;background:var(--ember);color:#fff;font-size:11.5px;font-family:'Inter',sans-serif;font-weight:600}
+  .about-text{font-size:17px;line-height:1.75}
+  .contact-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}
+  .contact-grid .panel .sub{font-size:20px;color:var(--parchment);font-family:'Fraunces',serif}
+  .flinks{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+  .flinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--parchment)}
+  .flinks a:hover{color:var(--dawn)}
+  .spacer{height:36px}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;z-index:120;background:rgba(4,8,14,.78);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}
+  .overlay.on{display:flex}
+  .modal{position:relative;width:100%;max-width:560px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);max-height:94vh;overflow-y:auto;}
+  .modal.wide{max-width:900px;padding:0;overflow:hidden}
+  .modal .x{position:absolute;top:8px;right:8px;z-index:5;background:rgba(10,18,28,.6)}
+  .player{position:relative;aspect-ratio:16/9;display:grid;place-items:center;cursor:pointer}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player .play{width:72px;height:72px}
+  .player .play svg{width:26px;height:26px}
+  .bar{height:4px;background:rgba(245,239,227,.2);position:absolute;left:0;right:0;bottom:0}
+  .bar i{display:block;height:100%;width:0;background:var(--ember)}
+  .pinfo{padding:18px 22px 22px}
+  .pinfo h2{font-size:22px}
+  .pinfo p{color:#c2ccd5;font-size:14.5px;margin-top:6px}
+  .pacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .lb-img{position:relative;display:grid;place-items:center;aspect-ratio:16/10}
+  .lb-img svg{width:72px;height:72px;color:rgba(245,239,227,.4)}
+  .lb-img img{width:100%;height:100%;object-fit:contain;background:#000}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(10,18,28,.6);z-index:4}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);z-index:200;background:var(--parchment);color:#1a1208;padding:12px 20px;border-radius:24px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .lang{height:36px;min-width:44px;padding:0 10px;border-radius:18px;border:1px solid var(--line);font-weight:600;font-size:13px;background:var(--panel2)}
+  .lang:hover{border-color:var(--dawn);color:var(--dawn)}
+  .empty-note{color:var(--stone);padding:22px 0;font-size:15px}
+  .form-err{color:var(--bad);font-size:14px;margin-top:12px;text-align:center}
+  .view-enter{animation:in .25s ease}
+  @keyframes in{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a href="#/home" class="logo" aria-label="Zion Church home">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M2 20L9 6L13 13L16 8L22 20H2Z" fill="#e8a94c"/></svg><span>ZION</span>
+  </a>
+  <div class="search" role="search">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search sermons, prayers, programs…" aria-label="Search" autocomplete="off">
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <button class="lang" id="langBtn" aria-label="Badilisha kwa Kiswahili">SW</button>
+  <a href="#/watch" class="live-pill" aria-label="Watch live"><i class="live-dot"></i><span>Live</span></a>
+</header>
+
+<!-- ================= SIDE RAIL ================= -->
+<nav class="rail" id="rail" aria-label="Primary"></nav>
+<div class="scrim" id="scrim"></div>
+
+<main id="main">
+  <!-- footprints: quick paths above the Zion Church hero -->
+  <div class="steps">
+    <div class="steps-row" id="chips" role="navigation" aria-label="Quick paths"></div>
+  </div>
+  <div class="live-banner" id="liveBanner" role="alert" hidden>We can't load the latest church information right now. Please check your connection and refresh the page.</div>
+  <div id="view" tabindex="-1"></div>
+  <footer class="site" id="siteFooter">
+    <div class="logo" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" style="width:16px;height:16px"><path d="M2 20L9 6L13 13L16 8L22 20H2Z" fill="#e8a94c"/></svg>Zion Church</div>
+    <div>© 2026 Zion Church · The mountain of deliverance church (Emoru Church Kitale) · Bishop Dickson Omukosi</div>
+  </footer>
+</main>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45"></script>
+<script>
+/* ============================================================
+   DATA — edit the content below; everything on the site reads it
+   ============================================================ */
+/* ---- BACKEND CONNECTION ----
+   The two values live in config.js (next to this file), not here.
+   Leave config.js empty to run in demo mode with the built-in sample content.
+   Use the public "anon" key only. NEVER the service_role key. */
+const CFG = window.ZION_CONFIG || {};
+const SUPABASE_URL = /^https:\/\/[^\s"'<>]+$/.test(String(CFG.SUPABASE_URL||'').trim()) ? String(CFG.SUPABASE_URL).trim().replace(/\/+$/,'') : '';
+const SUPABASE_ANON_KEY = /^[\w.-]{20,}$/.test(String(CFG.SUPABASE_ANON_KEY||'').trim()) ? String(CFG.SUPABASE_ANON_KEY).trim() : '';
+// LIVE = a real backend is configured. In live mode the site NEVER shows sample content.
+const LIVE = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+let sb = null;
+try{ if(LIVE && window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }catch(e){ console.warn('Could not start the backend client',e); }
+const REMOTE_ON = LIVE;
+
+const CHURCH = "Zion Church";
+let SUBTITLE = "The mountain of deliverance church";
+let LOCATION_NAME = "Emoru Church Kitale";
+let LOCATION_TEXT = "Mailisaba, Emoru village, Kitale";
+let MAP_Q = encodeURIComponent("Emoru Church Kitale, Mailisaba, Emoru village, Kitale, Kenya");
+let MAP_LINK = "https://www.google.com/maps/search/?api=1&query="+MAP_Q;
+let DIR_LINK = "https://www.google.com/maps/dir/?api=1&destination="+MAP_Q;
+let MAP_EMBED = "https://www.google.com/maps?q="+MAP_Q+"&output=embed";
+let MINISTRY = "Ministry by Bishop Dickson Omukosi";
+let GIVE_RAW = "0720754272";
+let GIVE_SHOW = "0720 754 272";
+let VERSES = ["Jeremiah 1:19","Exodus 14:14"];
+let CONTACT_RAW = "0720754272";          // public phone (same number as giving, as approved)
+let WHATSAPP_RAW = "254720754272";       // WhatsApp (same number); empty string hides the button
+let FACEBOOK_URL = "", YOUTUBE_URL = ""; // the church has no pages yet; buttons stay hidden until set in Settings
+const ABOUT_DEFAULT = {
+  en:"Zion Church, the mountain of deliverance church, is found in Emoru village, Mailisaba, Kitale, and is led by Bishop Dickson Omukosi. We are a family that gathers daily to pray, worship and study the Bible, trusting God for deliverance and victory. Through the Zion Empowerment Center, we also help people learn skills, start businesses and stand on their feet. We stand on God's word (Jeremiah 1:19, Exodus 14:14) and trust Him to fight for us and deliver us.",
+  sw:"Zion Church, kanisa la Mlima wa Ukombozi, liko kijiji cha Emoru, Mailisaba, Kitale, na linaongozwa na Askofu Dickson Omukosi. Sisi ni familia inayokutana kila siku kuomba, kuabudu na kujifunza Neno la Mungu, tukimtegemea Mungu kwa ukombozi na ushindi. Kupitia Kituo cha Uwezeshaji cha Zion, pia tunawasaidia watu kujifunza ujuzi, kuanzisha biashara na kusimama imara. Tunasimama juu ya Neno la Mungu (Yeremia 1:19, Kutoka 14:14) na kumtumaini Yeye atupiganie na kutuokoa."
+};
+const DIRECTIONS_DEFAULT = {
+  en:'Emoru Church Kitale is in Emoru village, Mailisaba, in Kitale. Tap "Get directions" to open Google Maps from wherever you are. If you get lost, call us and we will guide you.',
+  sw:'Emoru Church Kitale iko kijiji cha Emoru, Mailisaba, Kitale. Bonyeza "Pata maelekezo" kufungua Google Maps ulipo. Ukipotea, tupigie simu tukuongoze.'
+};
+const ABOUT = {...ABOUT_DEFAULT}, DIRECTIONS = {...DIRECTIONS_DEFAULT};
+const EVENTS = [];                       // filled from the database (or demo samples below)
+(function demoEvents(){                  // sample events, DEMO MODE ONLY
+  if(LIVE) return;
+  const a=new Date();a.setDate(a.getDate()+6);a.setHours(10,0,0,0);
+  const b=new Date();b.setDate(b.getDate()+20);b.setHours(16,0,0,0);
+  EVENTS.push({id:'e1',t:'Community Prayer Day',d:'A full morning of prayer for families, the city and the nation. Everyone is welcome.',s:a,e:new Date(a.getTime()+4*36e5),loc:'Emoru Church Kitale'},
+              {id:'e2',t:'Thanksgiving Service',d:'Come with a thankful heart to number what God has done.',s:b,e:null,loc:''});
+})();
+
+const IC = {
+  home:'<path d="M3 11L12 4L21 11"/><path d="M5 10V20H19V10"/>',
+  spark:'<path d="M12 3l2.2 5.6L20 10l-4.4 3.6L17 20l-5-3-5 3 1.4-6.4L4 10l5.8-1.4z"/>',
+  grow:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 5"/>',
+  flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  user:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M19 8v6M16 11h6"/>',
+  peak:'<path d="M2 20L9 6L13 13L16 8L22 20H2Z"/>',
+  watch:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
+  heart:'<path d="M12 21S4 15.5 4 9.9C4 7.2 6.2 5 8.9 5c1.5 0 2.7.8 3.1 1.9C12.4 5.8 13.6 5 15.1 5 17.8 5 20 7.2 20 9.9 20 15.5 12 21 12 21z"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  left:'<path d="M15 5l-7 7 7 7"/>', right:'<path d="M9 5l7 7-7 7"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
+};
+const ico = (n,c='') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+const VIEWS = {
+  home:{t:'Home',i:'home'}, highlights:{t:'Highlights',i:'spark'}, empowerment:{t:'Zion Empowerment Center',s:'Empowerment',i:'grow'},
+  images:{t:'Images',i:'image'}, prayer:{t:'Prayers & Worship',s:'Prayer',i:'flame'}, testimony:{t:'Testimony',i:'chat'},
+  visitors:{t:'New Visitors',s:'Visitors',i:'user'}, services:{t:'Services',i:'peak'}, watch:{t:'Watch',i:'watch'}, give:{t:'Give',i:'heart'},
+  events:{t:'Events',i:'cal'}, about:{t:'About',i:'info'}, contact:{t:'Contact',i:'phone'},
+  privacy:{t:'Privacy',i:'info'}, unsubscribe:{t:'Unsubscribe',i:'x'}
+};
+const RAIL = ['home','highlights','events','empowerment','images','prayer','testimony','visitors','|','services','watch','give','|','about','contact'];
+const CHIPS = ['home','highlights','events','empowerment','images','prayer','testimony','visitors'];
+
+// Highlights: daysAgo 0 = today
+const HIGHLIGHTS = [
+  {id:'h1',d:0,tag:'Today',title:'Evening Watch · 6:00 PM',body:'Tonight we gather at the altar for scripture, worship and prayer for the city. Come early to find a seat.',go:'services',cta:'See service times'},
+  {id:'h2',d:0,tag:'Today',title:'Morning Fire recap is live',body:'Missed the 5:30 AM service? The replay is ready to watch now.',go:'watch',cta:'Watch replay'},
+  {id:'h3',d:1,tag:'Empowerment',title:'October skills cohort: registration open',body:'The Zion Empowerment Center is taking names for its next skills training cohort. Places are limited.',go:'empowerment',cta:'Register interest'},
+  {id:'h4',d:2,tag:'Visitors',title:'Welcome lunch for first-time guests',body:'Stay after the 11:00 AM Sunday service for lunch with the welcome team. Tell us you are coming and we will save you a seat.',go:'visitors',cta:'Plan your visit'},
+  {id:'h5',d:4,tag:'Thanksgiving',title:'Thanksgiving Service this last Sunday · 4:00 PM',body:'A service set apart to number what the mountain has given us, and lift it back to God.',go:'services',cta:'Add to calendar'},
+  {id:'h6',d:6,tag:'Testimony',title:'New testimonies from the congregation',body:'Read what God has done this week, and share your own.',go:'testimony',cta:'Read testimonies'}
+];
+
+const VIDEOS = [
+  {id:'v1',t:'Sunday Worship Highlights',tag:'Sunday Service',dur:'6:42',g:'g1',desc:'Worship and the word from the Sunday gathering.'},
+  {id:'v2',t:'Thanksgiving Sunday Recap',tag:'Thanksgiving',dur:'4:15',g:'g2',desc:'The congregation lifts thanks for the year.'},
+  {id:'v3',t:'Midweek Prayer at Dawn',tag:'Daily Service',dur:'3:08',g:'g3',desc:'A steady climb of scripture and prayer at the altar.'},
+  {id:'v4',t:'Baptism at the Mountain',tag:'Testimony',dur:'5:30',g:'g4',desc:'New believers go down into the water.'},
+  {id:'v5',t:'Youth Prayer Night',tag:'Youth',dur:'7:52',g:'g5',desc:'The next generation takes up the altar.'},
+  {id:'v6',t:'Building the Altar — Giving Update',tag:'Offering',dur:'2:47',g:'g6',desc:'Where your giving is going and what it is building.'}
+  // Add a real video by adding yt:'YOUTUBE_VIDEO_ID' to any item above.
+];
+
+const PROGRAMS = [
+  {id:'p1',t:'Skills & Trades Training',d:'Hands-on training in practical trades so members can earn and serve.',m:'12-week cohort'},
+  {id:'p2',t:'Small Business Clinic',d:'Plan, launch and grow a business with coaches who have done it.',m:'Monthly clinic'},
+  {id:'p3',t:'Youth Mentorship',d:'Young people paired with mentors for purpose, school and career.',m:'Ongoing'},
+  {id:'p4',t:"Women's Empowerment",d:'Teaching, enterprise support and a circle of encouragement.',m:'Monthly'},
+  {id:'p5',t:'Education Support',d:'Scholarships and learning support for students in our church family.',m:'Yearly intake'},
+  {id:'p6',t:'Career Coaching',d:'CV clinics, interview practice and introductions to employers.',m:'Every second Saturday'}
+];
+
+const ALBUMS = ['All','Sunday','Prayer','Empowerment','Baptism','Youth'];
+// To use real photos add src:'images/file.jpg' to any item.
+const SHOTS = [
+  {id:'i1',a:'Sunday',c:'Sunday worship',g:'g1',h:210},{id:'i2',a:'Prayer',c:'Dawn prayer at the altar',g:'g3',h:280},
+  {id:'i3',a:'Empowerment',c:'Skills training graduation',g:'g8',h:240},{id:'i4',a:'Baptism',c:'Baptism at the mountain',g:'g4',h:260},
+  {id:'i5',a:'Youth',c:'Youth prayer night',g:'g5',h:220},{id:'i6',a:'Sunday',c:'The choir leads worship',g:'g7',h:290},
+  {id:'i7',a:'Prayer',c:'Prayer for the city',g:'g2',h:230},{id:'i8',a:'Empowerment',c:'Small business clinic',g:'g6',h:250},
+  {id:'i9',a:'Sunday',c:'Communion Sunday',g:'g3',h:200}
+];
+
+const SERVICES = [
+  {id:'s1',n:'Morning Fire',when:'Mon–Fri · 5:30 AM',day:[1,2,3,4,5],h:5,m:30,dur:60,rr:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'},
+  {id:'s2',n:'Evening Watch',when:'Mon–Fri · 6:00 PM',day:[1,2,3,4,5],h:18,m:0,dur:90,rr:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'},
+  {id:'s3',n:'Sunday Service (1st)',when:'Sunday · 7:00 AM',day:[0],h:7,m:0,dur:120,rr:'FREQ=WEEKLY;BYDAY=SU'},
+  {id:'s4',n:'Sunday Service (2nd)',when:'Sunday · 9:00 AM',day:[0],h:9,m:0,dur:120,rr:'FREQ=WEEKLY;BYDAY=SU'},
+  {id:'s5',n:'Sunday Service (3rd)',when:'Sunday · 11:00 AM',day:[0],h:11,m:0,dur:120,rr:'FREQ=WEEKLY;BYDAY=SU'},
+  {id:'s6',n:'Thanksgiving Service',when:'Last Sunday · 4:00 PM',day:[0],h:16,m:0,dur:120,rr:'FREQ=MONTHLY;BYDAY=-1SU'}
+];
+
+const PRAYER_SEED = [
+  {id:'r1',n:'A member',t:'Pray for my family as we trust God for a new job this month.',c:24},
+  {id:'r2',n:'Anonymous',t:'Healing and strength for my mother after surgery.',c:41},
+  {id:'r3',n:'A member',t:'Pray for our youth as exams begin.',c:18}
+];
+const WORSHIP = [
+  {id:'w1',n:'Dawn Worship Set',d:'Quiet, scripture-led worship'},{id:'w2',n:'Songs of Deliverance',d:'Congregational favourites'},{id:'w3',n:'Thanksgiving Medley',d:'From the last Thanksgiving Sunday'}
+];
+const TESTIMONY_SEED = [
+  {id:'t1',n:'Grace A.',t:'After months of unemployment, I got the job three days after the prayer night. God is faithful.',c:32},
+  {id:'t2',n:'Samuel O.',t:'I finished the Empowerment skills cohort and opened my workshop. I now employ two young men.',c:57},
+  {id:'t3',n:'Esther M.',t:'My daughter was healed. The doctors could not explain it. We give God the glory.',c:76}
+];
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k,d){try{const v=localStorage.getItem('zion:'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('zion:'+k,JSON.stringify(v))}catch(e){}}
+};
+const state = {prayers:store.get('prayers',[]), testimonies:store.get('testimonies',[]), amens:store.get('amens',[]), prayed:store.get('prayed',[]), saved:store.get('saved',[]), liked:store.get('liked',[]), album:'All', vfilter:'All', hfilter:'All'};
+const ref = p => p+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+
+/* ============================================================
+   LANGUAGE (English / Swahili) — UI words here, page content from the database
+   Swahili wording is a draft: have a Swahili speaker review it.
+   ============================================================ */
+let LANG = store.get('lang','en');
+const SW = {
+  'Home':'Nyumbani','Highlights':'Mambo Mapya','Zion Empowerment Center':'Kituo cha Uwezeshaji cha Zion','Empowerment':'Uwezeshaji',
+  'Images':'Picha','Prayers & Worship':'Maombi na Ibada','Prayer':'Maombi','Testimony':'Ushuhuda','New Visitors':'Wageni Wapya','Visitors':'Wageni',
+  'Services':'Ibada','Watch':'Tazama','Give':'Toa','All':'Yote',
+  'Plan Your Visit':'Panga Ziara Yako','Watch Live Service':'Tazama Ibada Moja kwa Moja','Find us on Google Maps':'Tupate kwenye Ramani',
+  "What's new":'Mapya','See all':'Tazama zote','Find your time':'Pata wakati wako','Explore Zion':'Gundua Zion','Find us':'Tupate',
+  'Give Now':'Toa Sasa','Get directions':'Pata maelekezo','Open in Google Maps':'Fungua kwenye Google Maps',
+  'Send prayer request':'Tuma ombi la maombi','Submit testimony':'Tuma ushuhuda','Confirm my visit':'Thibitisha ziara yangu',
+  'Record my gift':'Rekodi zawadi yangu','Register interest':'Onyesha nia','Read more':'Soma zaidi','Copy number':'Nakili namba',
+  'Get updates':'Pata habari','Subscribe':'Jiandikishe','Nothing here yet. Please check back soon.':'Hakuna kitu bado. Tafadhali rudi baadaye.',
+  'Events':'Matukio','About':'Kuhusu Sisi','Contact':'Wasiliana','Upcoming events':'Matukio yajayo','About us':'Kuhusu sisi','Privacy':'Faragha','Contact us':'Wasiliana nasi',
+  'Add to calendar':'Ongeza kwenye kalenda','Call us':'Tupigie','Call now':'Piga simu sasa','Chat on WhatsApp':'Ongea kwenye WhatsApp','Happening now':'Inafanyika sasa',
+  'No upcoming events right now. Please check back soon.':'Hakuna matukio yajayo kwa sasa. Tafadhali rudi baadaye.','Follow us':'Tufuate','Our leader':'Kiongozi wetu',
+  'Visit us':'Tutembelee','Other ways to reach us':'Njia nyingine za kuwasiliana nasi','Facebook':'Facebook','YouTube':'YouTube'
+};
+const tr = s => (LANG==='sw' && SW[s]) || s;
+const empty = () => `<p class="empty-note">${tr('Nothing here yet. Please check back soon.')}</p>`;
+
+/* ============================================================
+   BACKEND LAYER — reads content from Supabase, keeps a copy for fast loads
+   ============================================================ */
+let REMOTE = {loaded:false};
+const GRADS = ['g1','g2','g3','g4','g5','g6','g7','g8'];
+const pick = (o,k) => (LANG==='sw' && o[k+'_sw']) ? o[k+'_sw'] : o[k+'_en'];
+const fresh = x => !REMOTE_ON || (Date.now()-(x.at||0)) < 2*864e5;   // hide my own pending posts after 2 days
+function daysAgo(iso){const a=new Date(iso);const b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.max(0,Math.round((b-a)/864e5));}
+const fill = (arr,items) => {arr.length=0;arr.push(...items);};
+
+const railLabel = t => String(t).replace(/(\S{7})(\S{3,})/g,'$1\u00AD$2');   // soft hyphen: only used if the word does not fit
+const showPhone = raw => String(raw).replace(/^(\d{4})(\d{3})(\d{3})$/,'$1 $2 $3');
+function waNumber(raw){let p=String(raw||'').replace(/[^\d]/g,'');if(p.startsWith('0'))p='254'+p.slice(1);return /^254[17]\d{8}$/.test(p)?p:'';}
+function safeSocial(v,hostRe){try{const u=new URL(String(v||'').trim());if(u.protocol==='https:'&&hostRe.test(u.hostname))return u.href;}catch(e){}return '';}
+function applySettings(m){
+  if(!m) return;
+  if(m.subtitle) SUBTITLE=String(m.subtitle);
+  if(m.location_name) LOCATION_NAME=String(m.location_name);
+  if(m.location_text) LOCATION_TEXT=String(m.location_text);
+  if(m.ministry) MINISTRY=String(m.ministry);
+  if(Array.isArray(m.verses)&&m.verses.length) VERSES=m.verses.map(String);
+  if(m.giving_number){GIVE_RAW=String(m.giving_number).replace(/[^\d+]/g,'');GIVE_SHOW=GIVE_RAW.replace(/^(\d{4})(\d{3})(\d{3})$/,'$1 $2 $3');}
+  if(m.contact_phone){const p=String(m.contact_phone).replace(/[^\d+]/g,'');if(p)CONTACT_RAW=p;}
+  if('whatsapp_number' in m) WHATSAPP_RAW=waNumber(m.whatsapp_number);
+  if('facebook_url' in m) FACEBOOK_URL=safeSocial(m.facebook_url,/(^|\.)(facebook\.com|fb\.com|fb\.me)$/);
+  if('youtube_url' in m) YOUTUBE_URL=safeSocial(m.youtube_url,/(^|\.)(youtube\.com|youtu\.be)$/);
+  for(const l of ['en','sw']){
+    if(m['about_'+l]) ABOUT[l]=String(m['about_'+l]).slice(0,3000);
+    if(m['directions_'+l]) DIRECTIONS[l]=String(m['directions_'+l]).slice(0,600);
+  }
+  MAP_Q=encodeURIComponent(LOCATION_NAME+', '+LOCATION_TEXT+', Kenya');
+  MAP_LINK="https://www.google.com/maps/search/?api=1&query="+MAP_Q;
+  DIR_LINK="https://www.google.com/maps/dir/?api=1&destination="+MAP_Q;
+  MAP_EMBED="https://www.google.com/maps?q="+MAP_Q+"&output=embed";
+}
+
+function applyRemote(){
+  if(!REMOTE_ON||!REMOTE.loaded) return;
+  const R_=REMOTE;
+  applySettings(R_.settings);
+  fill(HIGHLIGHTS,R_.highlights.map(h=>({id:h.id,d:daysAgo(h.published_at||h.created_at),tag:h.tag,title:pick(h,'title'),body:pick(h,'body'),go:(VIEWS[h.go_view]&&h.go_view!=='unsubscribe')?h.go_view:'highlights',cta:pick(h,'cta')||tr('Read more')})));
+  fill(VIDEOS,R_.videos.map((v,i)=>({id:v.id,t:pick(v,'title'),tag:v.tag,dur:v.duration||'',g:GRADS[i%8],desc:pick(v,'description')||'',yt:v.youtube_id})));
+  fill(SHOTS,R_.photos.map((p,i)=>({id:p.id,a:p.album,c:pick(p,'caption'),g:GRADS[i%8],h:200+((i*37)%110),src:SUPABASE_URL+'/storage/v1/object/public/church-media/'+String(p.storage_path||'').split('/').map(encodeURIComponent).join('/')})));
+  fill(PROGRAMS,R_.programs.map(p=>({id:p.id,t:pick(p,'title'),d:pick(p,'desc'),m:pick(p,'meta')||''})));
+  if(R_.services.length) fill(SERVICES,R_.services.map(s=>({id:s.id,n:pick(s,'name'),when:pick(s,'when'),day:s.days,h:s.hour,m:s.minute,dur:s.duration_min,rr:s.rrule})));
+  fill(PRAYER_SEED,R_.wall.map(r=>({id:r.id,n:r.name,t:r.request,c:r.prayed_count})));
+  fill(TESTIMONY_SEED,R_.testimonies.map(t=>({id:t.id,n:t.name,t:t.story,c:t.amens})));
+  fill(EVENTS,(R_.events||[]).map(e=>({id:e.id,t:pick(e,'title'),d:pick(e,'description')||'',s:new Date(e.starts_at),e:e.ends_at?new Date(e.ends_at):null,loc:e.location_text||''})).filter(e=>!isNaN(e.s)));
+}
+
+function showBanner(on){const b=$('#liveBanner');if(b)b.hidden=!on;}
+async function loadRemote(){
+  if(!REMOTE_ON) return;
+  if(!sb){showBanner(true);return;}
+  try{
+    const res = await Promise.all([
+      sb.from('settings').select('key,value'),
+      sb.from('services').select('*').order('sort'),
+      sb.from('programs').select('*').is('deleted_at',null).order('sort'),
+      sb.from('highlights').select('*').is('deleted_at',null).order('published_at',{ascending:false}).limit(40),
+      sb.from('videos').select('*').is('deleted_at',null).order('created_at',{ascending:false}).limit(60),
+      sb.from('photos').select('*').is('deleted_at',null).order('created_at',{ascending:false}).limit(120),
+      sb.from('prayer_wall').select('*').order('created_at',{ascending:false}).limit(40),
+      sb.from('testimonies_public').select('*').order('created_at',{ascending:false}).limit(40),
+      Promise.resolve(sb.from('events').select('*').is('deleted_at',null).order('starts_at').limit(60)).then(r=>{if(r.error)console.warn('Events not available',r.error);return r.error?{data:[],error:null}:r;},()=>({data:[],error:null}))
+    ]);
+    if(res.some(r=>r.error)) throw res.find(r=>r.error).error;
+    REMOTE={loaded:true,settings:Object.fromEntries(res[0].data.map(r=>[r.key,r.value])),services:res[1].data,programs:res[2].data,highlights:res[3].data,videos:res[4].data,photos:res[5].data,wall:res[6].data,testimonies:res[7].data,events:res[8].data};
+    store.set('cache',REMOTE);showBanner(false);
+    applyRemote();buildShell();refreshIfIdle();
+  }catch(e){console.warn('Could not reach the church server; showing saved content.',e);showBanner(!REMOTE.loaded);}
+}
+// Don't redraw the page while someone is typing, has a pop-up open, or is reading a success message.
+function refreshIfIdle(){
+  const ae=document.activeElement;
+  const typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&$('#view').contains(ae);
+  if(typing||$('#overlay').classList.contains('on')||$('#view .success')) return;
+  rerender();
+}
+async function rpc(fn,params){if(!sb)throw new Error('offline');const {data,error}=await sb.rpc(fn,params);if(error)throw error;return data;}
+function bg(fn,p){try{sb.rpc(fn,p).then(()=>{},()=>{});}catch(e){}}
+
+function setLang(l){
+  LANG=l;store.set('lang',l);document.documentElement.lang=l;
+  const b=$('#langBtn');b.textContent=l==='sw'?'EN':'SW';b.setAttribute('aria-label',l==='sw'?'Switch to English':'Badilisha kwa Kiswahili');
+  applyRemote();buildShell();rerender();
+}
+
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600);}
+
+function dayLabel(n){
+  if(n===0)return 'Today'; if(n===1)return 'Yesterday';
+  const d=new Date();d.setDate(d.getDate()-n);
+  return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+}
+function nextDate(s){
+  const now=new Date();
+  for(let i=0;i<8;i++){
+    const d=new Date(now);d.setDate(now.getDate()+i);d.setHours(s.h,s.m,0,0);
+    if(s.day.includes(d.getDay()) && d>now){
+      if(s.id==='s6'){ // last Sunday of month
+        const t=new Date(d);t.setDate(d.getDate()+7);if(t.getMonth()===d.getMonth())continue;
+      }
+      return d;
+    }
+  }
+  if(s.id==='s6'){ // look further ahead for last Sunday
+    for(let i=8;i<70;i++){const d=new Date(now);d.setDate(now.getDate()+i);d.setHours(s.h,s.m,0,0);
+      const t=new Date(d);t.setDate(d.getDate()+7);
+      if(d.getDay()===0&&t.getMonth()!==d.getMonth())return d;}
+  }
+  return now;
+}
+const fmtWhen = d => d.toLocaleString(undefined,{weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function icsText(x){return String(x==null?'':x).replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/([;,])/g,'\\$1');}
+function ics(title,start,dur,rr,opts={}){
+  const z=n=>String(n).padStart(2,'0');
+  const f=opts.utc?d=>`${d.getUTCFullYear()}${z(d.getUTCMonth()+1)}${z(d.getUTCDate())}T${z(d.getUTCHours())}${z(d.getUTCMinutes())}00Z`
+                  :d=>`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}T${z(d.getHours())}${z(d.getMinutes())}00`;
+  const end=opts.end||new Date(start.getTime()+dur*60000);
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zion Church//EN','BEGIN:VEVENT','UID:'+Date.now()+'@zionchurch',
+    'DTSTAMP:'+f(new Date()),'DTSTART:'+f(start),'DTEND:'+f(end),'SUMMARY:'+icsText(title)+' — Zion Church'];
+  if(opts.loc)lines.push('LOCATION:'+icsText(opts.loc));
+  if(rr)lines.push('RRULE:'+rr);
+  lines.push('BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+icsText(title),'END:VALARM','END:VEVENT','END:VCALENDAR');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));
+  a.download=(String(title).replace(/[^\w]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase()||'event')+'.ics';
+  document.body.appendChild(a);a.click();a.remove();
+  toast('Added — open the downloaded file to save it to your calendar');
+}
+
+/* ============================================================
+   SHELL: rail, chips, modal
+   ============================================================ */
+function buildShell(){
+  $('#rail').innerHTML = RAIL.map(k=>k==='|'?'<hr>':`<a href="#/${k}" data-k="${k}">${ico(VIEWS[k].i)}<span>${railLabel(tr(VIEWS[k].s||VIEWS[k].t))}</span></a>`).join('');
+  $('#chips').innerHTML = `<a class="chip" href="#/home" data-k="home">${tr('All')}</a>` + CHIPS.filter(k=>k!=='home').map(k=>`<a class="chip" href="#/${k}" data-k="${k}">${ico(VIEWS[k].i)}${tr(k==='testimony'?'Testimony':VIEWS[k].t)}</a>`).join('');
+  renderFooter();
+}
+function setRail(open){
+  document.body.classList.toggle('rail-open',open);
+  $('#menuBtn').setAttribute('aria-expanded',open);
+  $('#menuBtn').setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+$('#menuBtn').onclick=()=>setRail(!document.body.classList.contains('rail-open'));
+$('#scrim').onclick=()=>setRail(false);
+
+let lastFocus=null;
+function openModal(html,wide){
+  lastFocus=document.activeElement;
+  const m=$('#modal');m.className='modal'+(wide?' wide':'');
+  m.innerHTML=`<button class="icon-btn x" data-act="close" aria-label="Close">${ico('x')}</button>`+html;
+  $('#overlay').classList.add('on');
+  document.body.style.overflow='hidden';
+  const f=m.querySelector('input,select,textarea,button:not(.x),a');(f||m.querySelector('.x')).focus();
+}
+function closeModal(){
+  $('#overlay').classList.remove('on');document.body.style.overflow='';
+  clearInterval(playTimer);$('#modal').innerHTML='';
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$('#overlay').addEventListener('mousedown',e=>{if(e.target.id==='overlay')closeModal();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ if($('#overlay').classList.contains('on'))closeModal(); else if(document.body.classList.contains('rail-open'))setRail(false); else hideResults(); }
+  if($('#overlay').classList.contains('on')&&lightbox){ if(e.key==='ArrowRight')lb(1); if(e.key==='ArrowLeft')lb(-1); }
+});
+
+/* ============================================================
+   FORM HELPERS
+   ============================================================ */
+function field(id,label,{type='text',req=false,ph='',opt=false,area=false,val='',attrs=''}={}){
+  const input = area?`<textarea id="${id}" name="${id}" placeholder="${ph}" ${req?'required':''} ${attrs}>${val}</textarea>`
+    :`<input id="${id}" name="${id}" type="${type}" placeholder="${ph}" value="${val}" ${req?'required':''} ${attrs}>`;
+  return `<div class="field"><label for="${id}">${label}${opt?' <span class="opt">(optional)</span>':''}</label>${input}<div class="err" id="${id}-e"></div></div>`;
+}
+function setErr(form,id,msg){
+  const f=form.querySelector('#'+id);if(!f)return;
+  const wrap=f.closest('.field');wrap.classList.toggle('bad',!!msg);
+  form.querySelector('#'+id+'-e').textContent=msg||'';
+  f.setAttribute('aria-invalid',!!msg);
+}
+function validate(form,rules){
+  let first=null;
+  for(const [id,fn] of Object.entries(rules)){
+    const v=(form.querySelector('#'+id)||{}).value||'';
+    const m=fn(v.trim());setErr(form,id,m);
+    if(m&&!first)first=id;
+  }
+  if(first)form.querySelector('#'+first).focus();
+  return !first;
+}
+const need = msg => v => v?'' :msg;
+const phoneOrEmail = v => /^\S+@\S+\.\S+$/.test(v)||/^[+\d][\d\s()-]{6,}$/.test(v)?'':'Enter a valid phone number or email.';
+function successCard(title,msg,extra='',acts=''){
+  return `<div class="success view-enter"><div class="tick">${ico('check')}</div><h2>${title}</h2><p>${msg}</p>${extra}<div class="acts">${acts}</div></div>`;
+}
+
+/* ============================================================
+   VIEW RENDERERS
+   ============================================================ */
+function vCard(v){
+  return `<button class="vcard" data-act="play" data-id="${esc(v.id)}" aria-label="Watch ${esc(v.t)}">
+    <div class="thumb ${esc(v.g)}"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/></svg></span>${v.dur?`<span class="dur">${esc(v.dur)}</span>`:''}</div>
+    <div class="vmeta"><h3>${esc(v.t)}</h3><p>${esc(v.tag)}</p></div></button>`;
+}
+function hCard(h){
+  return `<button class="card" data-go="${esc(h.go)}"><span class="tag">${esc(h.tag)}</span><span class="meta">${dayLabel(h.d)}</span><h3>${esc(h.title)}</h3><p>${esc(h.body)}</p><span class="card-cta">${esc(h.cta)}</span></button>`;
+}
+function giveBand(){return `<section class="give-band"><h3>Give toward the altar that's carrying the city.</h3><p>Every offering keeps the daily fire lit. Give through <b>${esc(GIVE_SHOW)}</b>.</p><a href="#/give" class="btn btn-primary">${tr('Give Now')}</a></section>`;}
+
+function subscribeBox(){return `<section class="block"><div class="panel" id="subBox" style="max-width:640px"><form data-form="subscribe" novalidate>
+  <h2>${tr('Get updates')}</h2><p class="sub">Get new highlights from Zion by email. Choose SMS only if you want urgent news.</p>
+  ${field('name','Your name',{opt:true,ph:'Name'})}
+  ${field('email','Email',{type:'email',ph:'you@example.com',opt:true})}
+  ${field('phone','Phone',{type:'tel',ph:'07…',opt:true})}
+  <div class="field"><fieldset style="border:0"><legend>I want</legend><div class="seg">
+    <label><input type="checkbox" name="ch" value="email" checked><span>Highlights by email</span></label>
+    <label><input type="checkbox" name="ch" value="sms"><span>Urgent news by SMS</span></label></div></fieldset></div>
+  <button class="btn btn-primary" type="submit" style="width:100%">${tr('Subscribe')}</button>
+  <p style="color:var(--stone);font-size:12.5px;margin-top:10px">You can unsubscribe at any time from any email we send.</p></form></div></section>`;}
+
+const R = {};
+
+R.unsubscribe = () => {
+  const tok=new URLSearchParams((location.hash.split('?')[1]||'')).get('t')||'';
+  const ok=/^[0-9a-f-]{36}$/i.test(tok);
+  return `<div class="wrap"><div class="page-head"><h1>Unsubscribe</h1></div><div class="panel" style="max-width:520px;margin-top:20px" id="unsubBox">`+
+    (ok?`<p class="sub">Stop receiving highlights from Zion Church?</p><button class="btn btn-primary" data-act="unsub" data-t="${tok}">Yes, unsubscribe me</button> <a class="btn btn-ghost" href="#/home">Keep me subscribed</a>`
+       :`<p class="sub">This unsubscribe link is not valid. Please use the link in the latest email.</p><a class="btn btn-primary" href="#/home">Back to home</a>`)+
+    `</div><div class="spacer"></div></div>`;
+};
+
+R.home = () => `
+  <section class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 class="headline">ZION<br>CHURCH</h1>
+      <p class="subtitle">${esc(SUBTITLE)} <span style="white-space:nowrap">(${esc(LOCATION_NAME.toUpperCase())})</span></p>
+      <p class="ministry">${esc(MINISTRY).replace('Bishop Dickson Omukosi','BISHOP DICKSON OMUKOSI')}</p>
+      <div class="verses" aria-label="Scriptures">${VERSES.map(v=>`<span>${esc(v)}</span>`).join('')}</div>
+      <p class="hero-copy">Daily prayer, Sunday worship and thanksgiving — carrying the city to the cross.</p>
+      <div class="hero-ctas"><a href="#/visitors" class="btn btn-primary">${tr('Plan Your Visit')}</a><a href="#/watch" class="btn btn-ghost">${tr('Watch Live Service')}</a><a href="${DIR_LINK}" target="_blank" rel="noopener" class="btn btn-ghost">${tr('Find us on Google Maps')}</a></div>
+    </div>
+    <div class="scene" aria-hidden="true"><svg viewBox="0 0 1440 380" preserveAspectRatio="none">
+      <path d="M0 380 L0 230 L200 130 L380 210 L560 90 L760 220 L960 110 L1180 240 L1440 170 L1440 380 Z" fill="#16283a"/>
+      <path d="M0 380 L0 300 L260 220 L480 300 L640 175 L820 300 L1040 200 L1260 300 L1440 250 L1440 380 Z" fill="#0f1c29"/>
+      <g fill="#08101a"><rect x="600" y="150" width="10" height="70"/><rect x="576" y="176" width="58" height="9"/><rect x="694" y="118" width="12" height="102"/><rect x="664" y="150" width="72" height="10"/><rect x="790" y="155" width="10" height="65"/><rect x="768" y="180" width="54" height="9"/></g>
+      <path d="M0 380 L0 340 L300 285 L560 340 L820 275 L1080 345 L1440 300 L1440 380 Z" fill="#0a121c"/></svg></div>
+  </section>
+  <div class="wrap">
+    <section class="block"><div class="block-head"><h2>${tr("What's new")}</h2><a class="link" href="#/highlights">${tr('See all')}</a></div>
+      <div class="hrow">${HIGHLIGHTS.slice(0,4).map(hCard).join('')||empty()}</div></section>
+    ${upcomingEvents().length?`<section class="block"><div class="block-head"><h2>${tr('Upcoming events')}</h2><a class="link" href="#/events">${tr('See all')}</a></div><div class="evlist" style="margin-top:0">${upcomingEvents().slice(0,3).map(e=>evCard(e,true)).join('')}</div></section>`:''}
+    <section class="block"><div class="block-head"><h2>${tr('Find your time')}</h2><a class="link" href="#/services">All services</a></div>
+      <div class="grid">
+        <button class="card" data-go="services"><span class="meta">5:30 AM &amp; 6:00 PM · MON–FRI</span><h3>Daily Services</h3><p>Morning fire and evening watch. A steady climb of scripture and prayer.</p><span class="card-cta">View schedule</span></button>
+        <button class="card" data-go="visitors"><span class="meta">7:00 · 9:00 · 11:00 AM</span><h3>Sunday Services</h3><p>Three gatherings, one summit. Come as it fits your house.</p><span class="card-cta">Plan your visit</span></button>
+        <button class="card" data-go="services"><span class="meta">LAST SUNDAY · 4:00 PM</span><h3>Thanksgiving Service</h3><p>A service set apart to number what the mountain has given us.</p><span class="card-cta">See next date</span></button>
+        <button class="card" data-go="give"><span class="meta">SEND TO ${esc(GIVE_SHOW)}</span><h3>Offerings &amp; Giving</h3><p>Sow into the vision that keeps the altar lit.</p><span class="card-cta">Give now</span></button>
+      </div></section>
+    <section class="block"><div class="block-head"><h2>Moments from the climb</h2><a class="link" href="#/watch">More videos</a></div>
+      <div class="vgrid">${VIDEOS.slice(0,3).map(vCard).join('')||empty()}</div></section>
+    <section class="block"><div class="block-head"><h2>${tr('Find us')}</h2><a class="link" href="#/visitors">Plan your visit</a></div>
+      <div class="two"><div class="panel"><h2>${esc(LOCATION_NAME)}</h2><p class="loc-line">${ico('peak')}<span>${esc(LOCATION_TEXT)}<br>${esc(MINISTRY)}</span></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="${DIR_LINK}" target="_blank" rel="noopener">${tr('Get directions')}</a><a class="btn btn-ghost" href="${MAP_LINK}" target="_blank" rel="noopener">${tr('Open in Google Maps')}</a></div></div>
+        <iframe class="map-frame" title="Map to ${esc(LOCATION_NAME)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${MAP_EMBED}"></iframe></div></section>
+    <section class="block"><div class="block-head"><h2>${tr('Explore Zion')}</h2></div>
+      <div class="grid">
+        <button class="card" data-go="empowerment"><h3>Zion Empowerment Center</h3><p>Skills, business and mentorship programs.</p><span class="card-cta">See programs</span></button>
+        <button class="card" data-go="prayer"><h3>Prayers &amp; Worship</h3><p>Send a prayer request or join the prayer wall.</p><span class="card-cta">Pray with us</span></button>
+        <button class="card" data-go="testimony"><h3>Testimonies</h3><p>Read and share what God has done.</p><span class="card-cta">Read &amp; share</span></button>
+      </div></section>
+  </div>
+  <div class="wrap">${subscribeBox()}</div>
+  ${giveBand()}`;
+
+R.highlights = () => {
+  const tags=['All',...new Set(HIGHLIGHTS.map(h=>h.tag))];
+  const list=HIGHLIGHTS.filter(h=>state.hfilter==='All'||h.tag===state.hfilter);
+  return `<div class="wrap"><div class="page-head"><h1>${tr('Highlights')}</h1><p>Daily updates and what's new at Zion.</p></div>
+    <div class="filters" role="group" aria-label="Filter highlights">${tags.map(t=>`<button data-act="hfilter" data-v="${esc(t)}" aria-pressed="${state.hfilter===t}">${esc(t)}</button>`).join('')}</div>
+    ${list.length?'':empty()}<div class="stack">${list.map(h=>`<details class="item" ${h.d===0&&state.hfilter==='All'&&h.id==='h1'?'open':''}><summary><span class="tag">${esc(h.tag)}</span><span class="t"><h3>${esc(h.title)}</h3><small>${dayLabel(h.d)}</small></span></summary>
+      <div class="body">${esc(h.body)}<br><button class="btn btn-primary" data-go="${esc(h.go)}">${esc(h.cta)}</button></div></details>`).join('')}</div>
+    ${subscribeBox()}<div class="spacer"></div></div>`;
+};
+
+R.empowerment = () => `<div class="wrap"><div class="page-head"><h1>${tr('Zion Empowerment Center')}</h1><p>Practical help to learn, earn and lead. Choose a program and tell us you're interested — the team will contact you.</p></div>
+  ${PROGRAMS.length?'':empty()}<div class="grid" style="margin-top:22px">${PROGRAMS.map(p=>`<button class="card" data-act="program" data-id="${esc(p.id)}"><span class="meta">${esc(p.m)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><span class="card-cta">${tr('Register interest')}</span></button>`).join('')}</div>
+  <div class="banner"><div><h3>Not sure which program fits?</h3><p>Tell us about yourself and we'll point you to the right one.</p></div><button class="btn btn-primary" data-act="program" data-id="any">Talk to the team</button></div>
+  <div class="spacer"></div></div>`;
+
+R.images = () => {
+  const list=SHOTS.filter(s=>state.album==='All'||s.a===state.album);
+  return `<div class="wrap"><div class="page-head"><h1>${tr('Images')}</h1><p>Moments from services, prayer and outreach. Tap a photo to open it.</p></div>
+  <div class="filters" role="group" aria-label="Albums">${ALBUMS.map(a=>`<button data-act="album" data-v="${esc(a)}" aria-pressed="${state.album===a}">${esc(a)}</button>`).join('')}</div>
+  ${list.length?'':empty()}<div class="gallery">${list.map(s=>`<button class="shot" data-act="shot" data-id="${esc(s.id)}" aria-label="Open photo: ${esc(s.c)}">${s.src?`<img src="${esc(s.src)}" alt="${esc(s.c)}" loading="lazy">`:`<div class="ph ${esc(s.g)}" style="height:${s.h}px">${ico('image')}</div>`}<span class="cap">${esc(s.c)}</span></button>`).join('')}</div>
+  <div class="spacer"></div></div>`;
+};
+
+R.prayer = () => {
+  const all=[...state.prayers.filter(fresh),...PRAYER_SEED];
+  return `<div class="wrap"><div class="page-head"><h1>${tr('Prayers & Worship')}</h1><p>Bring your burden to the mountain. We pray over every request.</p></div>
+  <div class="two" style="margin-top:22px">
+    <div id="prayerBox"><form class="panel" data-form="prayer" novalidate>
+      <h2>Send a prayer request</h2><p class="sub">Our prayer team will pray with you.</p>
+      ${field('name','Your name',{opt:true,ph:'Leave blank to stay anonymous'})}
+      ${field('req','Prayer request',{area:true,req:true,ph:'What would you like us to pray about?'})}
+      <div class="field"><fieldset style="border:0"><legend>Who can see this?</legend><div class="seg">
+        <label><input type="radio" name="vis" value="team" checked><span>Prayer team only</span></label>
+        <label><input type="radio" name="vis" value="wall"><span>Share on prayer wall</span></label></div></fieldset></div>
+      ${field('contact','Phone or email',{opt:true,ph:'If you would like us to follow up'})}
+      <button class="btn btn-primary" type="submit" style="width:100%">${tr('Send prayer request')}</button></form></div>
+    <div>
+      <div class="panel" style="margin-bottom:22px"><h2>Prayer wall</h2><p class="sub">Tap "I prayed" to stand with someone.</p>
+        ${all.length?'':empty()}<div class="stack" style="gap:10px">${all.map(r=>{const done=state.prayed.includes(r.id);return `<div class="quote"><blockquote style="font-size:15.5px">${esc(r.t)}</blockquote><footer><span>${esc(r.n)}${r.mine?' · <span class="pending">Yours'+(REMOTE_ON?' · waiting for approval':'')+'</span>':''}</span>
+          <button class="react" data-act="prayed" data-id="${esc(r.id)}" aria-pressed="${done}">🙏 I prayed · ${r.c+(REMOTE_ON?0:(done?1:0))}</button></footer></div>`}).join('')}</div></div>
+      <div class="panel"><h2>Worship with us</h2><p class="sub">${WORSHIP.length?'Next gatherings and worship sets.':'Join us for daily prayer and Sunday worship.'}</p>
+        ${WORSHIP.length?`<div class="stack" style="gap:8px;margin-bottom:16px">${WORSHIP.map(w=>`<button class="card" style="flex-direction:row;align-items:center;gap:12px;padding:14px 16px" data-act="worship" data-id="${esc(w.id)}"><span class="play" style="width:40px;height:40px;border-color:var(--dawn);color:var(--dawn)"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 4L20 12L6 20Z"/></svg></span><span><b style="display:block;font-size:15px">${esc(w.n)}</b><span style="color:var(--stone);font-size:13px">${esc(w.d)}</span></span></button>`).join('')}</div>`:'<div style="height:6px"></div>'}
+        <button class="btn btn-ghost" data-go="services" style="width:100%">See prayer &amp; worship times</button></div>
+    </div></div><div class="spacer"></div></div>`;
+};
+
+R.testimony = () => {
+  const all=[...state.testimonies.filter(fresh),...TESTIMONY_SEED];
+  return `<div class="wrap"><div class="page-head"><h1>${tr('Testimony')}</h1><p>"They overcame by the blood of the Lamb and by the word of their testimony." Share what God has done.</p></div>
+  <div class="two" style="margin-top:22px">
+    ${all.length?'':empty()}<div class="stack" style="max-width:none">${all.map(t=>{const on=state.amens.includes(t.id);return `<div class="quote"><blockquote>“${esc(t.t)}”</blockquote><footer><span>${esc(t.n)}${t.mine?' · <span class="pending">Pending review — only you can see this</span>':''}</span>
+      <button class="react" data-act="amen" data-id="${esc(t.id)}" aria-pressed="${on}">🙌 Amen · ${t.c+(REMOTE_ON?0:(on?1:0))}</button></footer></div>`}).join('')}</div>
+    <div id="testBox"><form class="panel" data-form="testimony" novalidate><h2>Share your testimony</h2><p class="sub">Tell us what God has done. The team reviews testimonies before they are published.</p>
+      ${field('name','Your name',{req:true,ph:'First name and initial'})}
+      ${field('story','Your testimony',{area:true,req:true,ph:'What happened, and what did God do?'})}
+      ${field('contact','Phone or email',{opt:true,ph:'So we can follow up'})}
+      <button class="btn btn-primary" type="submit" style="width:100%">${tr('Submit testimony')}</button></form></div>
+  </div><div class="spacer"></div></div>`;
+};
+
+function nextSunday(){const d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7||7));return d;}
+R.visitors = () => {
+  const ns=nextSunday();const iso=ns.toISOString().slice(0,10);
+  return `<div class="wrap"><div class="page-head"><h1>${tr('New Visitors')}</h1><p>We'd love to meet you. Tell us when you're coming and our welcome team will look out for you.</p></div>
+  <div class="two" style="margin-top:22px">
+    <div id="visitBox"><form class="panel" data-form="visit" novalidate><h2>Plan your visit</h2><p class="sub">Takes less than a minute.</p>
+      ${field('name','Full name',{req:true,ph:'Your name'})}
+      ${field('contact','Phone or email',{req:true,ph:'How can we reach you?'})}
+      <div class="row2">${field('date','Date',{type:'date',req:true,val:iso,attrs:`min="${new Date().toISOString().slice(0,10)}"`})}
+      <div class="field"><label for="svc">Service</label><select id="svc" name="svc"><option value="s3">Sunday · 7:00 AM</option><option value="s4">Sunday · 9:00 AM</option><option value="s5" selected>Sunday · 11:00 AM</option><option value="s2">Evening Watch · 6:00 PM</option></select></div></div>
+      <div class="row2"><div class="field"><label for="size">People coming</label><select id="size"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+      <div class="field"><label for="first">First time?</label><select id="first"><option>Yes, first time</option><option>I've visited before</option></select></div></div>
+      ${field('note','Anything we should know?',{area:true,opt:true,ph:'Children, accessibility, prayer need…',attrs:'style="min-height:80px"'})}
+      <button class="btn btn-primary" type="submit" style="width:100%">${tr('Confirm my visit')}</button></form></div>
+    <div><div class="panel"><h2>What to expect</h2><p class="sub">Your first Sunday, step by step.</p>
+      <ol class="steps-list">
+        <li><span class="n">1</span><div><b>A warm welcome</b><span class="d">Greeters at the door will help you find a seat and answer questions.</span></div></li>
+        <li><span class="n">2</span><div><b>Worship and the word</b><span class="d">About two hours of worship, prayer and teaching. Come as you are.</span></div></li>
+        <li><span class="n">3</span><div><b>Children and families</b><span class="d">Let the welcome team know if you are bringing children.</span></div></li>
+        <li><span class="n">4</span><div><b>Stay for lunch</b><span class="d">Meet the welcome team after the 11:00 AM service.</span></div></li></ol>
+      </div>
+      <div class="panel" style="margin-top:22px"><h2>Where to find us</h2><p class="loc-line">${ico('peak')}<span><b>${esc(LOCATION_NAME)}</b><br>${esc(LOCATION_TEXT)}</span></p>
+        <iframe class="map-frame" title="Map to ${esc(LOCATION_NAME)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${MAP_EMBED}"></iframe>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn btn-primary" target="_blank" rel="noopener" href="${DIR_LINK}">${tr('Get directions')}</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="${MAP_LINK}">${tr('Open in Google Maps')}</a></div></div></div>
+  </div><div class="spacer"></div></div>`;
+};
+
+R.services = () => `<div class="wrap"><div class="page-head"><h1>${tr('Services')}</h1><p>Every service, with the next date worked out for you. Add any of them to your calendar.</p></div>
+  <div class="panel scroll-x" style="margin-top:22px;padding:8px 18px"><table class="table"><thead><tr><th>Service</th><th>When</th><th>Next</th><th></th></tr></thead><tbody>
+  ${SERVICES.map(s=>`<tr><td><b>${esc(s.n)}</b></td><td>${esc(s.when)}</td><td>${nextDate(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</td><td><button class="btn btn-ghost" data-act="ics" data-id="${esc(s.id)}">${ico('cal')} Add</button></td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="banner"><div><h3>First time at Zion?</h3><p>Tell us you're coming and we'll save you a seat.</p></div><a class="btn btn-primary" href="#/visitors">Plan your visit</a></div>
+  <div class="spacer"></div></div>`;
+
+R.watch = () => {
+  const tags=['All',...new Set(VIDEOS.map(v=>v.tag))];
+  const list=VIDEOS.filter(v=>state.vfilter==='All'||v.tag===state.vfilter);
+  const s=SERVICES[1];
+  return `<div class="wrap"><div class="page-head"><h1>${tr('Watch')}</h1><p>Sermons, worship and moments from Zion.</p></div>
+  <div class="banner"><div><h3><span class="live-dot" style="display:inline-block;margin-right:8px"></span>Live services</h3><p>Next: ${fmtWhen(nextDate(SERVICES.filter(x=>x.id!=='s6').sort((a,b)=>nextDate(a)-nextDate(b))[0]))}</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" data-act="play" data-id="v1">Watch latest</button><button class="btn btn-ghost" data-act="ics" data-id="s2">${ico('cal')} Remind me</button></div></div>
+  <div class="filters" role="group" aria-label="Filter videos">${tags.map(t=>`<button data-act="vfilter" data-v="${esc(t)}" aria-pressed="${state.vfilter===t}">${esc(t)}</button>`).join('')}</div>
+  ${list.length?'':empty()}<div class="vgrid">${list.map(vCard).join('')}</div><div class="spacer"></div></div>`;
+};
+
+R.give = () => `<div class="wrap"><div class="page-head"><h1>${tr('Give')}</h1><p>Sow into the vision that keeps the altar lit. Giving is through our mobile number below.</p></div>
+  <div style="max-width:620px;margin-top:22px" id="giveBox"><div class="panel" style="margin-bottom:22px"><h2>Send your gift to</h2><p class="sub">Send from your phone's mobile money, then record your gift below.</p>
+    <div class="paynum"><div><small>${esc(LOCATION_NAME)} giving number</small><b>${esc(GIVE_SHOW)}</b></div>
+      <div class="acts"><button class="btn btn-primary" data-act="copynum">Copy number</button><a class="btn btn-ghost" href="tel:${esc(GIVE_RAW)}">Call</a></div></div>
+    <p style="color:var(--stone);font-size:13.5px">Check the name shown before you confirm the payment.</p></div>
+  <form class="panel" data-form="give" novalidate><h2>Record your gift</h2><p class="sub">So the church can thank you and keep records.</p>
+    <div class="field"><label for="fund">Fund</label><select id="fund"><option>Offering</option><option>Tithe</option><option>Thanksgiving</option><option>Building the Altar</option><option>Empowerment Center</option></select></div>
+    ${field('amount','Amount',{type:'number',req:true,ph:'Enter amount',attrs:'min="1" step="any" inputmode="decimal"'})}
+    <div class="field"><fieldset style="border:0"><legend>How will you give?</legend><div class="seg">
+      <label><input type="radio" name="how" value="Mobile money" checked><span>Mobile money to ${esc(GIVE_SHOW)}</span></label>
+      <label><input type="radio" name="how" value="In person"><span>In person</span></label></div></fieldset></div>
+    ${field('name','Your name',{req:true,ph:'Full name'})}
+    ${field('contact','Phone or email',{req:true,ph:'For your thank-you and follow-up'})}
+    <button class="btn btn-primary" type="submit" style="width:100%">${tr('Record my gift')}</button></form></div>
+  <div class="spacer"></div></div>`;
+
+/* ============================================================
+   EVENTS / ABOUT / CONTACT
+   ============================================================ */
+// Times are shown in East Africa Time so everyone sees the church's own clock.
+const EAT = {timeZone:'Africa/Nairobi'};
+const evEnd = e => e.e || new Date(e.s.getTime()+3*36e5);   // no end time = lasts 3 hours (same rule as the database)
+function upcomingEvents(){const n=Date.now();return EVENTS.filter(e=>e.s instanceof Date&&!isNaN(e.s)&&evEnd(e).getTime()>=n).sort((a,b)=>a.s-b.s);}
+const locale = () => LANG==='sw'?'sw':undefined;
+const evDate = d => d.toLocaleDateString(locale(),{...EAT,weekday:'long',month:'long',day:'numeric'});
+const evTime = d => d.toLocaleTimeString(locale(),{...EAT,hour:'numeric',minute:'2-digit'});
+function evWhen(e){
+  const end=evEnd(e),sameDay=evDate(e.s)===evDate(end);
+  const range=e.e?(sameDay?`${evTime(e.s)} – ${evTime(end)}`:`${evTime(e.s)} → ${evDate(end)}, ${evTime(end)}`):evTime(e.s);
+  return `${evDate(e.s)} · ${range} (EAT)`;
+}
+function evCard(e,compact){
+  const day=e.s.toLocaleDateString(locale(),{...EAT,day:'numeric'}),mon=e.s.toLocaleDateString(locale(),{...EAT,month:'short'});
+  const now=Date.now()>=e.s.getTime();
+  const inner=`<div class="evdate" aria-hidden="true"><b>${esc(day)}</b><span>${esc(mon)}</span></div><div class="evbody"><h3>${esc(e.t)}${now?` <span class="evnow">${tr('Happening now')}</span>`:''}</h3><p class="meta">${esc(evWhen(e))}</p>${e.loc?`<p class="evloc">${ico('peak')}<span>${esc(e.loc)}</span></p>`:''}${(!compact&&e.d)?`<p class="evdesc">${esc(e.d)}</p>`:''}${compact?'':`<button class="btn btn-ghost" data-act="icsevent" data-id="${esc(e.id)}">${ico('cal')} ${tr('Add to calendar')}</button>`}</div>`;
+  return compact?`<a class="evcard" href="#/events">${inner}</a>`:`<article class="evcard">${inner}</article>`;
+}
+R.events = () => {
+  const list=upcomingEvents();
+  return `<div class="wrap"><div class="page-head"><h1>${tr('Events')}</h1><p>Upcoming gatherings at Zion Church. Times are East Africa Time (EAT).</p></div>
+  ${list.length?`<div class="evlist">${list.map(e=>evCard(e,false)).join('')}</div>`
+    :`<div class="panel" style="max-width:620px;margin-top:22px"><p class="sub" style="margin-bottom:14px">${tr('No upcoming events right now. Please check back soon.')}</p><a class="btn btn-primary" href="#/services">${tr('Find your time')}</a></div>`}
+  <div class="spacer"></div></div>`;
+};
+
+// ---- Privacy page (wording approved by the church; the Swahili is a DRAFT and still needs a native speaker's review) ----
+const PRIVACY_UPDATED = '21 October 2026';
+const PRIVACY = {
+  en:{intro:'How Zion Church looks after your details.', q:'Questions about your details?', updated:'Last updated', items:[
+    ['Who we are','Zion Church, The mountain of deliverance church (Emoru Church Kitale), Mailisaba, Kitale, led by Bishop Dickson Omukosi. Contact: the church phone and WhatsApp number shown on the Contact page.'],
+    ['What you can give us here, and why','A visit plan, a prayer request, a testimony, a programme sign-up, the newsletter, or a gift record. We use these only to welcome you, pray, reply, send what you asked for, and keep the church’s records. This website does not take money.'],
+    ['Who sees it','Only the church team signed in to the dashboard. Gift records are visible only to the church leader. Prayers and testimonies appear publicly only after the team approves them, and only under the name you typed or “Anonymous”. Private requests are never shown publicly.'],
+    ['Where it is kept','In an online database (Supabase). The team is alerted by email (Brevo) and sometimes by text message (Africa’s Talking).'],
+    ['Other companies on this site','Google Fonts, the Google map on some pages, and YouTube videos in privacy mode load from their own servers, and they may see your device’s address.'],
+    ['On your own device','There are no ads and no tracking cookies. The site remembers your language, what you pressed (Amen, Prayed, Saved) and a copy of wall prayers and testimonies you sent from that device. You can clear this in your browser settings.'],
+    ['Spam protection','The site keeps a scrambled one-way code from your network address for up to a day. It cannot be turned back into your address.'],
+    ['Keeping and removing','We keep your details as long as needed for the church’s care and records. To see, correct or delete them, contact the church by phone or WhatsApp.'],
+    ['Changes','We may update this page and will show the date.']]},
+  sw:{intro:'Jinsi Zion Church inavyotunza taarifa zako.', q:'Una maswali kuhusu taarifa zako?', updated:'Imesasishwa mwisho', items:[
+    ['Sisi ni nani','Zion Church, Kanisa la Mlima wa Ukombozi (Emoru Church Kitale), Mailisaba, Kitale, linaloongozwa na Askofu Dickson Omukosi. Mawasiliano: nambari ya simu na WhatsApp ya kanisa inayoonyeshwa kwenye ukurasa wa Wasiliana.'],
+    ['Unachotupa hapa na kwa nini','Mpango wa ziara, ombi la maombi, ushuhuda, kujisajili kwa programu, jarida, au rekodi ya sadaka. Tunatumia taarifa hizi tu kukukaribisha, kuomba, kukujibu, kukutumia ulichoomba, na kutunza kumbukumbu za kanisa. Tovuti hii haipokei pesa.'],
+    ['Nani anaona','Ni timu ya kanisa tu walioingia kwenye dashibodi. Rekodi za sadaka zinaweza kuonwa na kiongozi wa kanisa pekee. Maombi na ushuhuda huonekana hadharani baada tu ya timu kuidhinisha, na kwa jina uliloandika au “Bila jina” pekee. Maombi ya faragha hayaonyeshwi hadharani kamwe.'],
+    ['Yanapohifadhiwa','Mtandaoni, kwenye hifadhidata (Supabase). Timu hupokea arifa kwa barua pepe (Brevo) na wakati mwingine kwa ujumbe mfupi wa simu (Africa’s Talking).'],
+    ['Kampuni nyingine kwenye tovuti hii','Google Fonts, ramani ya Google kwenye baadhi ya kurasa, na video za YouTube (hali ya faragha) hupakiwa kutoka seva zao, na wanaweza kuona anwani ya kifaa chako.'],
+    ['Kwenye kifaa chako','Hakuna matangazo wala vidakuzi vya kufuatilia. Tovuti huhifadhi lugha yako, ulichobofya (Amina, Nimeomba, Hifadhi), na nakala ya maombi na ushuhuda uliotuma kutoka kifaa hicho. Unaweza kuyafuta kwenye mipangilio ya kivinjari chako.'],
+    ['Kinga dhidi ya matumizi mabaya','Tovuti huhifadhi msimbo uliochanganywa wa upande mmoja unaotokana na anwani ya mtandao wako kwa hadi siku moja. Hauwezi kurudishwa kuwa anwani yako.'],
+    ['Kuhifadhi na kuondoa','Tunahifadhi taarifa zako kwa muda unaohitajika kwa huduma na kumbukumbu za kanisa. Ili kuziona, kuzirekebisha au kuzifuta, wasiliana na kanisa kwa simu au WhatsApp.'],
+    ['Mabadiliko','Tunaweza kusasisha ukurasa huu na tutaonyesha tarehe.']]}
+};
+R.privacy = () => { const P=PRIVACY[LANG]||PRIVACY.en; return `<div class="wrap"><div class="page-head"><h1>${tr('Privacy')}</h1><p>${esc(P.intro)}</p></div>
+  <div class="stack" style="max-width:760px;margin-top:22px">${P.items.map(([h,t])=>`<div class="panel"><h2>${esc(h)}</h2><p class="sub" style="margin-bottom:0">${esc(t)}</p></div>`).join('')}
+    <div class="panel"><h2>${esc(P.q)}</h2><p class="sub">${esc(showPhone(CONTACT_RAW))}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="tel:${esc(CONTACT_RAW)}">${tr('Call now')}</a><button class="btn btn-ghost" data-go="contact">${tr('Contact us')}</button></div></div>
+    <p class="sub" style="font-size:12.5px">${esc(P.updated)}: ${PRIVACY_UPDATED}</p></div><div class="spacer"></div></div>`; };
+
+R.about = () => `<div class="wrap"><div class="page-head"><h1>${tr('About us')}</h1><p>${esc(SUBTITLE)} (${esc(LOCATION_NAME)})</p></div>
+  <div class="two" style="margin-top:22px">
+    <div class="panel"><p class="about-text">${esc(ABOUT[LANG]||ABOUT.en)}</p>
+      <div class="verses" style="justify-content:flex-start" aria-label="Scriptures">${VERSES.map(v=>`<span>${esc(v)}</span>`).join('')}</div></div>
+    <div class="stack" style="max-width:none">
+      <div class="panel"><h2>${tr('Our leader')}</h2><p class="loc-line" style="margin-bottom:0">${ico('user')}<span>${esc(MINISTRY)}</span></p></div>
+      <div class="panel"><h2>${tr('Find us')}</h2><p class="loc-line">${ico('peak')}<span><b>${esc(LOCATION_NAME)}</b><br>${esc(LOCATION_TEXT)}</span></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="${DIR_LINK}" target="_blank" rel="noopener">${tr('Get directions')}</a><button class="btn btn-ghost" data-go="contact">${tr('Contact us')}</button></div></div>
+      <button class="card" data-go="empowerment"><h3>${tr('Zion Empowerment Center')}</h3><p>Skills, business and mentorship programs.</p><span class="card-cta">See programs</span></button>
+      <div class="panel"><h2>${tr('Visit us')}</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" data-go="visitors">${tr('Plan Your Visit')}</button><button class="btn btn-ghost" data-go="services">${tr('Services')}</button></div></div>
+    </div></div><div class="spacer"></div></div>`;
+
+R.contact = () => {
+  const waShow=WHATSAPP_RAW?showPhone('0'+WHATSAPP_RAW.slice(3)):'';
+  return `<div class="wrap"><div class="page-head"><h1>${tr('Contact us')}</h1><p>Call or message us. We would love to hear from you.</p></div>
+  <div class="contact-grid">
+    <div class="panel"><h2>${tr('Call us')}</h2><p class="sub">${esc(showPhone(CONTACT_RAW))}</p><a class="btn btn-primary" href="tel:${esc(CONTACT_RAW)}">${ico('phone')} ${tr('Call now')}</a></div>
+    ${WHATSAPP_RAW?`<div class="panel"><h2>WhatsApp</h2><p class="sub">${esc(waShow)}</p><a class="btn btn-primary" href="https://wa.me/${esc(WHATSAPP_RAW)}" target="_blank" rel="noopener noreferrer">${tr('Chat on WhatsApp')}</a></div>`:''}
+    ${FACEBOOK_URL?`<div class="panel"><h2>Facebook</h2><p class="sub">${tr('Follow us')}</p><a class="btn btn-ghost" href="${esc(FACEBOOK_URL)}" target="_blank" rel="noopener noreferrer">Facebook</a></div>`:''}
+    ${YOUTUBE_URL?`<div class="panel"><h2>YouTube</h2><p class="sub">${tr('Follow us')}</p><a class="btn btn-ghost" href="${esc(YOUTUBE_URL)}" target="_blank" rel="noopener noreferrer">YouTube</a></div>`:''}
+  </div>
+  <div class="two" style="margin-top:22px">
+    <div class="panel"><h2>${tr('Find us')}</h2><p class="loc-line">${ico('peak')}<span><b>${esc(LOCATION_NAME)}</b><br>${esc(LOCATION_TEXT)}</span></p>
+      <p class="sub" style="margin-bottom:16px">${esc(DIRECTIONS[LANG]||DIRECTIONS.en)}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="${DIR_LINK}" target="_blank" rel="noopener">${tr('Get directions')}</a><a class="btn btn-ghost" href="${MAP_LINK}" target="_blank" rel="noopener">${tr('Open in Google Maps')}</a></div></div>
+    <iframe class="map-frame" title="Map to ${esc(LOCATION_NAME)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${MAP_EMBED}"></iframe>
+  </div>
+  <div class="panel" style="margin-top:22px"><h2>${tr('Other ways to reach us')}</h2><div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-ghost" data-go="prayer">${tr('Send prayer request')}</button><button class="btn btn-ghost" data-go="visitors">${tr('Plan Your Visit')}</button><button class="btn btn-ghost" data-go="give">${tr('Give')}</button></div></div>
+  <div class="spacer"></div></div>`;
+};
+
+function renderFooter(){
+  const f=$('#siteFooter');if(!f)return;
+  const wa=WHATSAPP_RAW?`<a href="https://wa.me/${esc(WHATSAPP_RAW)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:'';
+  const fb=FACEBOOK_URL?`<a href="${esc(FACEBOOK_URL)}" target="_blank" rel="noopener noreferrer">Facebook</a>`:'';
+  const yt=YOUTUBE_URL?`<a href="${esc(YOUTUBE_URL)}" target="_blank" rel="noopener noreferrer">YouTube</a>`:'';
+  f.innerHTML=`<div><div class="logo" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" style="width:16px;height:16px"><path d="M2 20L9 6L13 13L16 8L22 20H2Z" fill="#e8a94c"/></svg>Zion Church</div>
+    <div>© ${new Date().getFullYear()} ${esc(CHURCH)} · ${esc(SUBTITLE)} (${esc(LOCATION_NAME)}) · ${esc(MINISTRY)}</div></div>
+    <nav class="flinks" aria-label="Footer"><a href="#/about">${tr('About')}</a><a href="#/contact">${tr('Contact')}</a><a href="#/events">${tr('Events')}</a><a href="#/give">${tr('Give')}</a><a href="#/privacy">${tr('Privacy')}</a><a href="tel:${esc(CONTACT_RAW)}">${esc(showPhone(CONTACT_RAW))}</a>${wa}${fb}${yt}</nav>`;
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function route(){
+  let k=(location.hash.replace(/^#\/?/,'')||'home').split('?')[0];
+  if(!VIEWS[k])k='home';
+  $('#view').innerHTML=`<div class="view-enter">${R[k]()}</div>`;
+  document.title=(k==='home'?CHURCH:tr(VIEWS[k].t)+' — '+CHURCH)+' · '+SUBTITLE+' ('+LOCATION_NAME+')';
+  document.querySelectorAll('.rail a,.chip').forEach(a=>{
+    if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  const c=$('.chip[aria-current="page"]');if(c)c.scrollIntoView({inline:'center',block:'nearest'});
+  window.scrollTo({top:0,behavior:'instant'});
+  if(window.innerWidth<1100)setRail(false);
+  hideResults();
+}
+window.addEventListener('hashchange',route);
+function go(k){ if(location.hash==='#/'+k)route(); else location.hash='#/'+k; }
+function rerender(){const y=window.scrollY;route();window.scrollTo(0,y);}
+
+/* ============================================================
+   ACTIONS (click delegation)
+   ============================================================ */
+let playTimer,lightbox=null,shotIdx=0;
+
+function openVideo(id){
+  const v=VIDEOS.find(x=>x.id===id);if(!v)return;
+  const liked=state.liked.includes(id),saved=state.saved.includes(id);
+  const yt=/^[\w-]{11}$/.test(v.yt||'')?v.yt:'';
+  const media=yt?`<div class="player ${esc(v.g)}"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`
+    :REMOTE_ON?`<div class="player ${esc(v.g)}"><p style="padding:24px;text-align:center;color:var(--stone)">This video is not available right now.</p></div>`
+    :`<div class="player ${esc(v.g)}" id="player" data-act="toggleplay" role="button" tabindex="0" aria-label="Play or pause"><span class="play" id="pbtn"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/></svg></span><span class="dur" id="ptime">0:00 / ${esc(v.dur)}</span><div class="bar"><i id="pfill"></i></div></div>`;
+  openModal(`${media}<div class="pinfo"><span class="tag">${esc(v.tag)}</span><h2 style="margin-top:8px">${esc(v.t)}</h2><p>${esc(v.desc)}</p>
+    <div class="pacts"><button class="react" data-act="like" data-id="${esc(id)}" aria-pressed="${liked}">👍 Like</button><button class="react" data-act="save" data-id="${esc(id)}" aria-pressed="${saved}">🔖 Save</button><button class="react" data-act="share" data-id="${esc(id)}">Share</button></div></div>`,true);
+  lightbox=null;
+  if(!yt&&!REMOTE_ON)startPlay(v);
+}
+function secs(d){const [m,s]=d.split(':').map(Number);return m*60+s;}
+function startPlay(v){
+  const total=secs(v.dur);let t=0;clearInterval(playTimer);
+  const tick=()=>{const f=$('#pfill'),tm=$('#ptime');if(!f)return;f.style.width=(t/total*100)+'%';
+    tm.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} / ${v.dur}`;};
+  $('#pbtn').style.opacity=0;
+  playTimer=setInterval(()=>{t++;if(t>=total){clearInterval(playTimer);$('#pbtn').style.opacity=1;}tick();},1000);
+  $('#player').dataset.on='1';$('#player')._ctl={toggle(){
+    if($('#player').dataset.on==='1'){clearInterval(playTimer);$('#player').dataset.on='0';$('#pbtn').style.opacity=1;}
+    else{$('#player').dataset.on='1';$('#pbtn').style.opacity=0;playTimer=setInterval(()=>{t++;if(t>=total){clearInterval(playTimer);$('#pbtn').style.opacity=1;}tick();},1000);}}};
+}
+function openShot(i){
+  const list=SHOTS.filter(s=>state.album==='All'||s.a===state.album);
+  lightbox=list;shotIdx=i;drawShot();
+}
+function drawShot(){
+  const s=lightbox[shotIdx];
+  openModal(`<div class="lb-img ${esc(s.g)}">${s.src?`<img src="${esc(s.src)}" alt="${esc(s.c)}">`:ico('image')}
+    <button class="icon-btn lb-nav" style="left:8px" data-act="lb" data-d="-1" aria-label="Previous photo">${ico('left')}</button>
+    <button class="icon-btn lb-nav" style="right:8px" data-act="lb" data-d="1" aria-label="Next photo">${ico('right')}</button></div>
+    <div class="pinfo"><span class="tag">${esc(s.a)}</span><h2 style="margin-top:8px">${esc(s.c)}</h2><p>${shotIdx+1} of ${lightbox.length}</p></div>`,true);
+}
+function lb(d){ if(!lightbox)return; shotIdx=(shotIdx+d+lightbox.length)%lightbox.length; const keep=lastFocus; drawShot(); lastFocus=keep; }
+
+function openProgram(id){
+  const found=PROGRAMS.find(x=>x.id===id);if(!found&&id!=='any')return;
+  const p=found||{t:'',d:''};
+  openModal(`<div id="progBox"><form data-form="program" data-pid="${esc(id)}" data-prog="${esc(id==='any'?'General enquiry':p.t)}" novalidate>
+    <h2 style="font-size:24px;margin-bottom:4px">${esc(id==='any'?'Talk to the team':p.t)}</h2><p style="color:var(--stone);font-size:14px;margin-bottom:18px">${esc(id==='any'?'Tell us about yourself and what you need.':p.d)}</p>
+    ${field('name','Full name',{req:true,ph:'Your name'})}
+    ${field('contact','Phone or email',{req:true,ph:'How should we reach you?'})}
+    ${field('note','Tell us about yourself',{area:true,opt:true,ph:'What would you like to learn or build?',attrs:'style="min-height:90px"'})}
+    <button class="btn btn-primary" type="submit" style="width:100%">${tr('Register interest')}</button></form></div>`);
+}
+
+function toggleIn(arr,id,key){const i=arr.indexOf(id);if(i>-1)arr.splice(i,1);else arr.push(id);store.set(key,arr);}
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();if($('#overlay').classList.contains('on'))closeModal();go(g.dataset.go);return;}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const id=a.dataset.id,act=a.dataset.act;
+  switch(act){
+    case 'close':closeModal();break;
+    case 'play':openVideo(id);break;
+    case 'toggleplay':{const p=$('#player');if(p&&p._ctl)p._ctl.toggle();break;}
+    case 'like':toggleIn(state.liked,id,'liked');a.setAttribute('aria-pressed',state.liked.includes(id));break;
+    case 'save':toggleIn(state.saved,id,'saved');a.setAttribute('aria-pressed',state.saved.includes(id));toast(state.saved.includes(id)?'Saved to your list':'Removed from saved');break;
+    case 'share':{const url=location.href.split('#')[0]+'#/watch';
+      if(navigator.share)navigator.share({title:CHURCH,url}).catch(()=>{});
+      else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast('Link copied'),()=>toast('Copy the address bar link to share'));
+      else toast('Copy the address bar link to share');break;}
+    case 'hfilter':state.hfilter=a.dataset.v;rerender();break;
+    case 'vfilter':state.vfilter=a.dataset.v;rerender();break;
+    case 'album':state.album=a.dataset.v;rerender();break;
+    case 'shot':{const list=SHOTS.filter(s=>state.album==='All'||s.a===state.album);openShot(list.findIndex(s=>s.id===id));break;}
+    case 'lb':lb(+a.dataset.d);break;
+    case 'program':openProgram(id);break;
+    case 'prayed':{
+      if(REMOTE_ON&&state.prayed.includes(id))break;           // a prayer can't be un-counted on the server
+      toggleIn(state.prayed,id,'prayed');
+      if(REMOTE_ON&&state.prayed.includes(id)){const it=PRAYER_SEED.find(x=>x.id===id);if(it)it.c++;bg('add_prayed',{p_id:id});}
+      rerender();toast(state.prayed.includes(id)?'Thank you for praying':'Removed');break;}
+    case 'amen':{
+      if(REMOTE_ON&&state.amens.includes(id))break;
+      toggleIn(state.amens,id,'amens');
+      if(REMOTE_ON&&state.amens.includes(id)){const it=TESTIMONY_SEED.find(x=>x.id===id);if(it)it.c++;bg('add_amen',{p_id:id});}
+      rerender();break;}
+    case 'unsub':{a.disabled=true;(REMOTE_ON?rpc('unsubscribe_member',{p_token:a.dataset.t}):Promise.resolve()).then(()=>{$('#unsubBox').innerHTML=successCard('You are unsubscribed','You will no longer receive highlights from Zion Church.','','<a class="btn btn-primary" href="#/home">Back to home</a>');},()=>{a.disabled=false;toast('Could not unsubscribe. Please try again.');});break;}
+    case 'worship':{const w=WORSHIP.find(x=>x.id===id);if(!w)break;openModal(`<div class="pinfo" style="padding:8px 4px"><span class="tag">Worship</span><h2 style="margin-top:8px">${esc(w.n)}</h2><p>${esc(w.d)}. Worship sets play from the Watch page when audio is added.</p><div class="pacts"><button class="btn btn-primary" data-go="watch">Go to Watch</button><button class="btn btn-ghost" data-act="close">Close</button></div></div>`);break;}
+    case 'copynum':{if(navigator.clipboard)navigator.clipboard.writeText(GIVE_RAW).then(()=>toast('Number copied: '+GIVE_SHOW),()=>toast('Giving number: '+GIVE_SHOW));else toast('Giving number: '+GIVE_SHOW);break;}
+    case 'ics':{const s=SERVICES.find(x=>x.id===id);if(!s)break;ics(s.n,nextDate(s),s.dur,s.rr);break;}
+    case 'icsevent':{const ev=EVENTS.find(x=>x.id===id);if(!ev)break;ics(ev.t,ev.s,0,'',{utc:true,end:evEnd(ev),loc:ev.loc});break;}
+    case 'icsvisit':{const d=new Date(a.dataset.when);ics('My visit',d,120,'');break;}
+  }
+});
+$('#modal').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.act==='toggleplay'){e.preventDefault();e.target.click();}});
+
+/* ============================================================
+   FORM SUBMISSIONS — each ends in a clear success state
+   ============================================================ */
+function setBusy(f,on){const b=f.querySelector('button[type=submit]');if(!b)return;if(on){b.dataset.label=b.textContent;b.textContent='Sending…';b.disabled=true;}else{b.textContent=b.dataset.label||b.textContent;b.disabled=false;}}
+function formError(f){let d=f.querySelector('.form-err');if(!d){d=document.createElement('div');d.className='form-err';d.setAttribute('role','alert');f.appendChild(d);}d.textContent="We couldn't send that. Please check your connection and try again.";}
+document.addEventListener('submit',async e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
+  const kind=f.dataset.form;const val=id=>((f.querySelector('#'+id)||{}).value||'').trim();
+  const radio=n=>(f.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  const box=f.parentElement;
+  const again=(label,go)=>`<button class="btn btn-ghost" data-go="${go}">${label}</button>`;
+
+  try{
+  if(kind==='prayer'){
+    if(!validate(f,{req:v=>v.length<5?'Please write your prayer request.':'',contact:v=>!v||phoneOrEmail(v)===''?'':phoneOrEmail(v)}))return;
+    setBusy(f,true);
+    const code=REMOTE_ON?await rpc('submit_prayer',{p_name:val('name')||null,p_request:val('req'),p_contact:val('contact')||null,p_visibility:radio('vis')}):ref('PR');
+    if(radio('vis')==='wall'){state.prayers.unshift({id:code,n:val('name')||'Anonymous',t:val('req'),c:0,mine:true,at:Date.now()});store.set('prayers',state.prayers);}
+    box.innerHTML=successCard('Your request has been received','Our prayer team will pray over it. '+(radio('vis')==='wall'?(REMOTE_ON?'It will appear on the prayer wall once the team approves it.':'It now appears on the prayer wall.'):'Only the prayer team will see it.'),`<div class="ref">${esc(code)}</div>`,
+      `<button class="btn btn-primary" data-act="more-prayer">Send another</button>${again('Go to prayer wall','prayer')}`);
+  }
+  else if(kind==='testimony'){
+    if(!validate(f,{name:need('Please enter your name.'),story:v=>v.length<10?'Please share a little more.':'',contact:v=>!v||phoneOrEmail(v)===''?'':phoneOrEmail(v)}))return;
+    setBusy(f,true);
+    const code=REMOTE_ON?await rpc('submit_testimony',{p_name:val('name'),p_story:val('story'),p_contact:val('contact')||null}):ref('TS');state.testimonies.unshift({id:code,n:val('name'),t:val('story'),c:0,mine:true,at:Date.now()});store.set('testimonies',state.testimonies);
+    box.innerHTML=successCard('Thank you for sharing','Your testimony was received and is waiting for review. It is visible only to you until the team approves it.',`<div class="ref">${esc(code)}</div>`,
+      `<button class="btn btn-primary" data-go="testimony" data-act="none">See it in the list</button>`);
+  }
+  else if(kind==='visit'){
+    const today=new Date().toISOString().slice(0,10);
+    if(!validate(f,{name:need('Please enter your name.'),contact:phoneOrEmail,date:v=>!v?'Choose a date.':v<today?'Choose today or a later date.':''}))return;
+    const s=SERVICES.find(x=>x.id===val('svc'));const d=new Date(val('date')+'T00:00:00');d.setHours(s.h,s.m,0,0);
+    setBusy(f,true);
+    const code=REMOTE_ON?await rpc('submit_visit',{p_name:val('name'),p_contact:val('contact'),p_date:val('date'),p_service:val('svc'),p_size:val('size'),p_first:val('first').startsWith('Yes'),p_note:val('note')||null,p_lang:LANG}):ref('VS');
+    box.innerHTML=successCard(`You're all set, ${esc(val('name').split(' ')[0])}!`,`We'll look out for you at <b>${esc(s.n)}</b> on ${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} at ${d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}.`,`<div class="ref">${esc(code)}</div>`,
+      `<button class="btn btn-primary" data-act="icsvisit" data-when="${d.toISOString()}">${ico('cal')} Add to calendar</button>${again('See what to expect','visitors')}`);
+  }
+  else if(kind==='give'){
+    if(!validate(f,{amount:v=>!(+v>0)?'Enter an amount greater than 0.':'',name:need('Please enter your name.'),contact:phoneOrEmail}))return;
+    const how=radio('how');setBusy(f,true);
+    const code=REMOTE_ON?await rpc('submit_gift',{p_fund:f.querySelector('#fund').value,p_amount:+val('amount'),p_method:how,p_name:val('name'),p_contact:val('contact')}):ref('GV');
+    const next=how==='Mobile money'?`Please send it to <b>${esc(GIVE_SHOW)}</b> if you have not yet. Keep the confirmation message as your receipt.`:'Bring your gift to any service, or to the church office.';
+    box.innerHTML=successCard('Thank you for giving',`Your ${esc(val('fund')||f.querySelector('#fund').value)} gift of <b>${Number(val('amount')).toLocaleString()}</b> is recorded. ${next}`,`<div class="ref">${esc(code)}</div>`,
+      (how==='Mobile money'?`<button class="btn btn-primary" data-act="copynum">Copy number</button>`:'')+`<a class="btn btn-ghost" href="#/home">Back to home</a>`);
+  }
+  else if(kind==='subscribe'){
+    const em=val('email'),ph=val('phone');
+    if(!validate(f,{email:v=>!v||/^\S+@\S+\.\S+$/.test(v)?'':'Enter a valid email.',phone:v=>!v||/^[+\d][\d\s()-]{8,}$/.test(v)?'':'Enter a valid phone number.'}))return;
+    if(!em&&!ph){setErr(f,'email','Enter an email or a phone number.');f.querySelector('#email').focus();return;}
+    const emailOn=f.querySelector('input[value="email"]').checked,smsOn=f.querySelector('input[value="sms"]').checked;
+    if(!emailOn&&!smsOn){formError(f);f.querySelector('.form-err').textContent='Choose at least one way to hear from us.';return;}
+    setBusy(f,true);
+    if(REMOTE_ON)await rpc('subscribe_member',{p_name:val('name')||null,p_email:em||null,p_phone:ph||null,p_email_on:emailOn,p_sms_on:smsOn,p_lang:LANG});
+    f.parentElement.innerHTML=successCard('You are subscribed','Thank you. You will hear from Zion Church. You can unsubscribe at any time.','','<a class="btn btn-primary" href="#/home">Back to home</a>');
+  }
+  else if(kind==='program'){
+    if(!validate(f,{name:need('Please enter your name.'),contact:phoneOrEmail}))return;
+    setBusy(f,true);
+    const code=REMOTE_ON?await rpc('submit_program_signup',{p_program:f.dataset.pid||'any',p_name:val('name'),p_contact:val('contact'),p_note:val('note')||null}):ref('EC');
+    $('#modal .x').insertAdjacentHTML('afterend','');
+    f.parentElement.innerHTML=successCard('Interest registered',`The Empowerment Center team will contact you about <b>${esc(f.dataset.prog)}</b>.`,`<div class="ref">${esc(code)}</div>`,`<button class="btn btn-primary" data-act="close">Done</button>`);
+  }
+  }catch(err){console.warn(err);setBusy(f,false);formError(f);{const em=String((err&&err.message)||'');if(em==='busy')f.querySelector('.form-err').textContent='Many messages are coming in right now. Please try again in a little while.';else if(/rate_limited/.test(em))f.querySelector('.form-err').textContent='Too many messages from this device just now. Please wait a little and try again.';}return;}
+  box&&box.scrollIntoView({block:'center',behavior:'smooth'});
+});
+document.addEventListener('click',e=>{ if(e.target.closest('[data-act="more-prayer"]'))route(); });
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+let INDEX=[];
+function buildIndex(){ INDEX=[
+  ...Object.keys(VIEWS).filter(k=>k!=='unsubscribe').map(k=>({l:VIEWS[k].t,s:'Page',a:()=>go(k)})),
+  {l:'Location · '+LOCATION_NAME,s:LOCATION_TEXT+' · map, directions',a:()=>go('visitors')},
+  {l:'Giving number',s:GIVE_SHOW,a:()=>go('give')},
+  {l:'Phone & WhatsApp',s:showPhone(CONTACT_RAW),a:()=>go('contact')},
+  ...upcomingEvents().map(e=>({l:e.t,s:'Event · '+evDate(e.s),a:()=>go('events')})),
+  ...HIGHLIGHTS.map(h=>({l:h.title,s:'Highlight',a:()=>go('highlights')})),
+  ...VIDEOS.map(v=>({l:v.t,s:'Video · '+v.tag,a:()=>{go('watch');setTimeout(()=>openVideo(v.id),50)}})),
+  ...PROGRAMS.map(p=>({l:p.t,s:'Empowerment program',a:()=>{go('empowerment');setTimeout(()=>openProgram(p.id),50)}})),
+  ...SERVICES.map(s=>({l:s.n,s:'Service · '+s.when,a:()=>go('services')})),
+  ...TESTIMONY_SEED.map(t=>({l:t.t.slice(0,60)+'…',s:'Testimony · '+t.n,a:()=>go('testimony')}))
+]; }
+function hideResults(){$('#results').classList.remove('on');}
+function doSearch(){
+  const q=$('#q').value.trim().toLowerCase();const r=$('#results');
+  if(!q){hideResults();return;}
+  buildIndex();
+  const hits=INDEX.filter(x=>(x.l+' '+x.s).toLowerCase().includes(q)).slice(0,8);
+  r.innerHTML=hits.length?hits.map((h,i)=>`<button type="button" role="option" data-i="${INDEX.indexOf(h)}"><span><b>${esc(h.l)}</b><small>${esc(h.s)}</small></span></button>`).join('')
+    :`<div class="none">Nothing found for “${esc($('#q').value.trim())}”. Try “prayer”, “youth” or “Sunday”.</div>`;
+  r.classList.add('on');
+}
+$('#q').addEventListener('input',doSearch);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#results button');if(b)b.click();}});
+$('#results').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const item=INDEX[+b.dataset.i];$('#q').value='';hideResults();item.a();});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))hideResults();});
+
+/* boot */
+if(REMOTE_ON){
+  // Live mode: never show sample content. Show the saved copy at once, then refresh in the background.
+  [HIGHLIGHTS,VIDEOS,PROGRAMS,SHOTS,PRAYER_SEED,TESTIMONY_SEED,WORSHIP,EVENTS].forEach(a=>a.length=0);
+  const cached=store.get('cache',null);
+  if(cached){REMOTE=cached;applyRemote();}
+  loadRemote();
+  setInterval(loadRemote,120000);
+}
+document.documentElement.lang=LANG;
+$('#langBtn').textContent=LANG==='sw'?'EN':'SW';
+$('#langBtn').onclick=()=>setLang(LANG==='sw'?'en':'sw');
+buildShell();
+if(window.innerWidth>=1100)setRail(false);
+route();
+</script>
+</body>
+</html>
