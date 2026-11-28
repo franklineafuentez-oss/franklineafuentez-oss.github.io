@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-mkdkN9G81RpMV9bMs30dsaaOmBtaWhXZc7eZwOLCi0k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; media-src https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-src https://www.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-X29/Fhy6+hXbfR7CXPL+0UsJHQUrDoN4B1Iybr+zxug='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; media-src https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-src https://www.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Zion Church — The Mountain of Deliverance Church</title>
@@ -357,7 +357,8 @@ let GIVE_SHOW = "0720 754 272";
 let VERSES = ["Jeremiah 1:19","Exodus 14:14"];
 let CONTACT_RAW = "0720754272";          // public phone (same number as giving, as approved)
 let WHATSAPP_RAW = "254720754272";       // WhatsApp (same number); empty string hides the button
-let FACEBOOK_URL = "", YOUTUBE_URL = ""; // the church has no pages yet; buttons stay hidden until set in Settings
+let FACEBOOK_URL = "", YOUTUBE_URL = "https://www.youtube.com/@ZiondeliverencechurchKitale"; // Facebook stays hidden until set in Settings; the YouTube address can be changed or cleared there
+const LIVE_CHANNEL_ID = "UCxTGa5BKrPa-9zLlh3lEcLw"; // YouTube channel that is shown live on the Watch page (must be UC + 22 characters)
 const ABOUT_DEFAULT = {
   en:"Zion Church, the mountain of deliverance church, is found in Emoru village, Mailisaba, Kitale, and is led by Bishop Dickson Omukosi. We are a family that gathers daily to pray, worship and study the Bible, trusting God for deliverance and victory. Through the Zion Empowerment Center, we also help people learn skills, start businesses and stand on their feet. We stand on God's word (Jeremiah 1:19, Exodus 14:14) and trust Him to fight for us and deliver us.",
   sw:"Zion Church, kanisa la Mlima wa Ukombozi, liko kijiji cha Emoru, Mailisaba, Kitale, na linaongozwa na Askofu Dickson Omukosi. Sisi ni familia inayokutana kila siku kuomba, kuabudu na kujifunza Neno la Mungu, tukimtegemea Mungu kwa ukombozi na ushindi. Kupitia Kituo cha Uwezeshaji cha Zion, pia tunawasaidia watu kujifunza ujuzi, kuanzisha biashara na kusimama imara. Tunasimama juu ya Neno la Mungu (Yeremia 1:19, Kutoka 14:14) na kumtumaini Yeye atupiganie na kutuokoa."
@@ -879,7 +880,10 @@ R.watch = () => {
   const tags=['All',...new Set(VIDEOS.map(v=>v.tag))];
   const list=VIDEOS.filter(v=>state.vfilter==='All'||v.tag===state.vfilter);
   const s=SERVICES[1];
+  const liveOk=/^UC[A-Za-z0-9_-]{22}$/.test(LIVE_CHANNEL_ID);
+  const livePlayer=liveOk?`<div class="panel" style="margin-top:22px;padding:14px"><div class="player" style="cursor:default;border-radius:12px;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=${esc(LIVE_CHANNEL_ID)}" title="Zion Church live service" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="sub" style="margin-top:10px">Watch live here during our services. When we are not live, YouTube shows that the stream is offline. Replays are below.</p></div>`:'';
   return `<div class="wrap"><div class="page-head"><h1>${tr('Watch')}</h1><p>Sermons, worship and moments from Zion.</p></div>
+  ${livePlayer}
   <div class="banner"><div><h3><span class="live-dot" style="display:inline-block;margin-right:8px"></span>Live services</h3><p>Next: ${fmtWhen(nextDate(SERVICES.filter(x=>x.id!=='s6').sort((a,b)=>nextDate(a)-nextDate(b))[0]))}</p></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" data-act="play" data-id="v1">Watch latest</button><button class="btn btn-ghost" data-act="ics" data-id="s2">${ico('cal')} Remind me</button></div></div>
   <div class="filters" role="group" aria-label="Filter videos">${tags.map(t=>`<button data-act="vfilter" data-v="${esc(t)}" aria-pressed="${state.vfilter===t}">${esc(t)}</button>`).join('')}</div>
